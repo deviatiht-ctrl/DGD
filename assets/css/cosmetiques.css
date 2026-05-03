@@ -1,0 +1,305 @@
+/* DGD Group - Cosmetiques Styles */
+/* Rose/pink beauty aesthetic */
+
+.cosmetiques-page {
+  padding-top: 0;
+  padding-bottom: var(--space-3xl);
+}
+
+/* Hero */
+.cosmetiques-hero {
+  position: relative;
+  height: 50vh;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: var(--space-2xl);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: linear-gradient(135deg, rgba(192, 105, 111, 0.1) 0%, rgba(244, 197, 200, 0.2) 100%);
+}
+
+.cosmetiques-hero-content {
+  text-align: center;
+  padding: var(--space-lg);
+  max-width: 700px;
+}
+
+.cosmetiques-hero-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: var(--fw-heading-bold);
+  margin-bottom: var(--space-md);
+  color: var(--clr-text);
+}
+
+.cosmetiques-hero-title span {
+  color: var(--clr-accent);
+}
+
+.cosmetiques-hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--clr-text-secondary);
+}
+
+/* Category Pills */
+.cosmetiques-categories {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+.category-pill {
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  color: var(--clr-text);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.category-pill:hover,
+.category-pill.active {
+  background: var(--clr-accent);
+  border-color: var(--clr-accent);
+  color: white;
+}
+
+/* Product Grid - Same as boutique with cosmetic-specific accents */
+.cosmetiques-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+}
+
+@media (max-width: 1200px) {
+  .cosmetiques-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .cosmetiques-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .cosmetiques-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Product Card - Rose theme */
+.cosmetique-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.cosmetique-image-wrapper {
+  position: relative;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(244, 197, 200, 0.3) 0%, #fafafa 100%);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-md);
+}
+
+.cosmetique-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.cosmetique-card:hover .cosmetique-image-wrapper img {
+  transform: scale(1.08);
+}
+
+.cosmetique-badge {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  padding: 0.375rem 0.75rem;
+  background: var(--clr-accent);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: var(--fw-body-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: var(--radius-sm);
+}
+
+.cosmetique-badge.new {
+  background: var(--clr-accent);
+}
+
+.cosmetique-badge.sale {
+  background: var(--clr-error);
+}
+
+.cosmetique-wishlist {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  width: 36px;
+  height: 36px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.cosmetique-card:hover .cosmetique-wishlist {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cosmetique-wishlist:hover {
+  background: var(--clr-accent-light);
+}
+
+.cosmetique-wishlist svg {
+  width: 18px;
+  height: 18px;
+  color: var(--clr-text-secondary);
+}
+
+.cosmetique-wishlist:hover svg,
+.cosmetique-wishlist.active svg {
+  color: var(--clr-accent);
+  fill: var(--clr-accent);
+}
+
+.cosmetique-quick-add {
+  position: absolute;
+  bottom: var(--space-sm);
+  left: var(--space-sm);
+  right: var(--space-sm);
+  padding: 0.75rem;
+  background: white;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--clr-text);
+  font-size: 0.85rem;
+  font-weight: var(--fw-body-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-fast);
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.cosmetique-card:hover .cosmetique-quick-add {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cosmetique-quick-add:hover {
+  background: var(--clr-accent);
+  color: white;
+}
+
+/* Product Info */
+.cosmetique-info {
+  text-align: left;
+}
+
+.cosmetique-category {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--clr-accent);
+  margin-bottom: var(--space-xs);
+}
+
+.cosmetique-name {
+  font-size: 1rem;
+  font-weight: var(--fw-body-medium);
+  margin-bottom: var(--space-xs);
+  transition: color var(--transition-fast);
+}
+
+.cosmetique-card:hover .cosmetique-name {
+  color: var(--clr-accent);
+}
+
+.cosmetique-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.8rem;
+  color: var(--clr-text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.cosmetique-price {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: var(--fw-heading-bold);
+}
+
+/* Product Detail - Cosmetiques specific */
+.product-detail-cosmetique {
+  padding-top: calc(var(--nav-height) + var(--space-lg));
+}
+
+.cosmetique-ingredients {
+  background: var(--clr-accent-light);
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+}
+
+.cosmetique-ingredients h4 {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-sm);
+  color: var(--clr-accent);
+}
+
+.cosmetique-ingredients p {
+  font-size: 0.95rem;
+  color: var(--clr-text-secondary);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.cosmetique-usage {
+  padding: var(--space-lg);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+}
+
+.cosmetique-usage h4 {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-sm);
+}
+
+.cosmetique-usage ol {
+  padding-left: var(--space-md);
+  list-style: decimal;
+}
+
+.cosmetique-usage li {
+  font-size: 0.95rem;
+  color: var(--clr-text-secondary);
+  padding: var(--space-xs) 0;
+}

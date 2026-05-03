@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Restaurant - Admin DGD</title>
+  <link rel="stylesheet" href="../../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="stylesheet" href="../../../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="admin-mode">
+<div class="admin-page">
+  <main class="admin-main">
+    <div id="mobile-bar"></div>
+    <div class="admin-page-header">
+      <h1 class="admin-page-title">Restaurant — Menu</h1>
+      <button class="admin-btn" onclick="openForm()"><i data-lucide="plus"></i> Ajouter</button>
+    </div>
+    <div class="admin-table-container">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Plat</th><th>Catégorie</th><th>Prix</th><th>Disponible</th><th class="col-actions">Actions</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="admin-modal-overlay" id="modal">
+  <div class="admin-modal">
+    <div class="admin-modal-header">
+      <h3 class="admin-modal-title" id="modal-title">Ajouter un Plat</h3>
+      <button class="admin-modal-close" onclick="adminCloseModal('modal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="admin-modal-body">
+      <div class="admin-form">
+        <input type="hidden" id="item-id">
+        <div class="admin-form-group"><label class="admin-form-label">Nom *</label><input type="text" id="item-name" class="admin-form-input" required></div>
+        <div class="admin-form-group"><label class="admin-form-label">Description</label><textarea id="item-desc" class="admin-form-textarea"></textarea></div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-form-label">Catégorie *</label>
+            <select id="item-cat" class="admin-form-select">
+              <option value="">Choisir...</option>
+              <option value="entrees">Entrées</option>
+              <option value="plats_principaux">Plats Principaux</option>
+              <option value="grillades">Grillades</option>
+              <option value="fruits_de_mer">Fruits de Mer</option>
+              <option value="vegetarien">Végétarien</option>
+              <option value="desserts">Desserts</option>
+              <option value="boissons">Boissons</option>
+            </select>
+          </div>
+          <div class="admin-form-group"><label class="admin-form-label">Prix (HTG) *</label><input type="number" id="item-price" class="admin-form-input" min="0"></div>
+        </div>
+        <div class="admin-form-group"><label class="admin-form-label">Photo du Plat</label><div id="img-upload-html"></div></div>
+        <div class="admin-form-group" style="flex-direction:row;align-items:center;gap:1rem;">
+          <label class="admin-form-label" style="margin:0;">Disponible</label>
+          <label class="admin-toggle"><input type="checkbox" id="item-avail" checked><span class="admin-toggle-slider"></span></label>
+        </div>
+      </div>
+    </div>
+    <div class="admin-modal-footer">
+      <button class="admin-btn admin-btn-outline" onclick="adminCloseModal('modal')">Annuler</button>
+      <button class="admin-btn" onclick="saveItem()"><i data-lucide="save"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../../../assets/js/supabase-client.js"></script>
+<script src="../../../assets/js/auth.js"></script>
+<script src="../../../assets/js/admin/admin-layout.js"></script>
+<script>
+  lucide.createIcons();
+  document.getElementById('mobile-bar').innerHTML = adminMobileHeader('Menu Restaurant');
+  document.getElementById('img-upload-html').innerHTML = AdminImageUpload.render('rest-img','dgd-restaurant',false);
+  window.onAdminReady = loadData;
+  initAdminPage();
+
+  async function loadData() {
+    const tbody = document.getElementById('tbody');
+    tbody.innerHTML = '<tr><td colspan="5" class="admin-loading">Chargement…</td></tr>';
+    const { data, error } = await window.db.from('dgd_restaurant_menu').select('*').order('category');
+    if (error || !data?.length) {
+      tbody.innerHTML = '<tr><td colspan="5"><div class="admin-empty"><i data-lucide="utensils-crossed"></i><p>Aucun plat</p></div></td></tr>';
+      lucide.createIcons(); return;
+    }
+    tbody.innerHTML = data.map(m => `<tr>
+      <td style="color:#fff;font-weight:500;">${m.name}</td>
+      <td>${m.category || '—'}</td>
+      <td>${(m.price||0).toLocaleString()} HTG</td>
+      <td>${m.is_available ? '<span class="badge badge-confirmed">Oui</span>' : '<span class="badge badge-cancelled">Non</span>'}</td>
+      <td class="col-actions"><div class="admin-table-actions">
+        <button class="admin-table-btn" onclick='editItem(${JSON.stringify(m)})' title="Modifier"><i data-lucide="pencil"></i></button>
+        <button class="admin-table-btn" onclick="deleteItem('${m.id}')" title="Supprimer" style="border-color:#dc3545;color:#dc3545;"><i data-lucide="trash-2"></i></button>
+      </div></td>
+    </tr>`).join('');
+    lucide.createIcons();
+  }
+
+  function openForm(item) {
+    document.getElementById('item-id').value    = item?.id || '';
+    document.getElementById('item-name').value  = item?.name || '';
+    document.getElementById('item-desc').value  = item?.description || '';
+    document.getElementById('item-cat').value   = item?.category || '';
+    document.getElementById('item-price').value = item?.price || '';
+    AdminImageUpload.init('rest-img', item?.image_url ? [item.image_url] : []);
+    document.getElementById('item-avail').checked = item ? item.is_available : true;
+    document.getElementById('modal-title').textContent = item ? 'Modifier le Plat' : 'Ajouter un Plat';
+    adminOpenModal('modal'); lucide.createIcons();
+  }
+  function editItem(item) { openForm(item); }
+
+  async function saveItem() {
+    const id   = document.getElementById('item-id').value;
+    const name = document.getElementById('item-name').value.trim();
+    const cat  = document.getElementById('item-cat').value;
+    if (!name || !cat) { alert('Nom et catégorie requis.'); return; }
+    const payload = {
+      name, category: cat,
+      description: document.getElementById('item-desc').value.trim(),
+      price: parseFloat(document.getElementById('item-price').value) || 0,
+      image_url: AdminImageUpload.getUrls('rest-img')[0] || null,
+      is_available: document.getElementById('item-avail').checked,
+    };
+    const { error } = id
+      ? await window.db.from('dgd_restaurant_menu').update(payload).eq('id', id)
+      : await window.db.from('dgd_restaurant_menu').insert(payload);
+    if (error) { alert('Erreur: ' + error.message); return; }
+    adminCloseModal('modal'); loadData();
+  }
+
+  async function deleteItem(id) {
+    if (!adminConfirm('Supprimer ce plat ?')) return;
+    const { error } = await window.db.from('dgd_restaurant_menu').delete().eq('id', id);
+    if (error) alert('Erreur: ' + error.message); else loadData();
+  }
+</script>
+</body></html>

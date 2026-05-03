@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmétiques - DGD Group</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../assets/css/variables.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/main.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/navbar.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/navbar-loader.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/cosmetiques.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/dgd-nav-addon.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css?v=1">
+  <script src="https://unpkg.com/lucide@latest?v=2"></script>
+</head>
+<body>
+  <!-- Glassmorphic Navbar Cosmetiques -->
+  <header style="position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; width: calc(100% - 48px); max-width: 1000px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1.25rem; background: rgba(253, 242, 244, 0.9); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(194, 24, 91, 0.15); border-radius: 50px; box-shadow: 0 8px 32px rgba(194, 24, 91, 0.1), 0 2px 8px rgba(0, 0, 0, 0.04);">
+      <!-- Logo -->
+      <a href="../../index.html" style="display: flex; align-items: center; text-decoration: none; padding: 0.2rem;">
+        <img src="../../assets/DGDLOGO.png" alt="DGD Group" style="height: 36px; width: auto; object-fit: contain;">
+      </a>
+      
+      <!-- Navigation Links -->
+      <nav style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="index.html" style="color: #C2185B; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s; background: rgba(194, 24, 91, 0.1);">Cosmétiques</a>
+        <a href="index.html#visage" style="color: #555; text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s;">Soins Visage</a>
+        <a href="index.html#corps" style="color: #555; text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s;">Soins Corps</a>
+      </nav>
+      
+      <!-- Actions -->
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="../../pages/boutique/cart.html" title="Panier" style="color: #1a1a1a; position: relative; padding: 0.5rem; border-radius: 50%; transition: all 0.2s; text-decoration: none;">
+          <i data-lucide="shopping-bag" style="width: 20px; height: 20px;"></i>
+          <span id="cart-count" style="position: absolute; top: -2px; right: -2px; background: #C2185B; color: white; font-size: 0.65rem; padding: 2px 5px; border-radius: 10px; font-weight: 600;">0</span>
+        </a>
+        <a href="../../pages/login.html" id="auth-btn" title="Connexion" style="color: #1a1a1a; background: rgba(255,255,255,0.6); padding: 0.5rem; border-radius: 50%; text-decoration: none; display: flex; align-items: center; transition: all 0.2s; border: 1px solid rgba(194,24,91,0.2);">
+          <i data-lucide="user" style="width: 18px; height: 18px;"></i>
+        </a>
+        <a href="../../pages/admin/dashboard.html" id="admin-btn" title="Admin" style="display:none; color: #C2185B; background: rgba(194,24,91,0.1); padding: 0.5rem; border-radius: 50%; text-decoration: none; border: 1px solid rgba(194,24,91,0.2);">
+          <i data-lucide="settings" style="width: 18px; height: 18px;"></i>
+        </a>
+        <button id="mobile-toggle" style="color: #C2185B; background: none; border: none; padding: 0.5rem; cursor: pointer; display: none;">
+          <i data-lucide="menu" style="width: 22px; height: 22px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div style="height: 90px;"></div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay" id="mobile-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu" style="background: #FDF2F4;">
+    <div class="mobile-menu-header" style="border-color: #F8D7DA;">
+      <span style="color: #C2185B; font-family: var(--font-display); font-size: 1.25rem;">Cosmétiques</span>
+      <button class="mobile-menu-close" id="mobile-close" style="color: var(--clr-black);"><i data-lucide="x"></i></button>
+    </div>
+    <nav class="mobile-menu-nav">
+      <a href="index.html" class="mobile-menu-link active" style="color: var(--clr-black);"><i data-lucide="sparkles" style="color: #C2185B;"></i> Cosmétiques</a>
+      <a href="../../pages/boutique/cart.html" class="mobile-menu-link" style="color: var(--clr-text-secondary);"><i data-lucide="shopping-bag" style="color: #C2185B;"></i> Panier</a>
+      <div class="mobile-menu-divider" style="background: #F8D7DA;"></div>
+      <a href="../../index.html" class="mobile-menu-link" style="color: var(--clr-text-secondary);"><i data-lucide="hexagon" style="color: #C2185B;"></i> DGD Group</a>
+      <a href="../../pages/compte.html" class="mobile-menu-link" id="mobile-account" style="color: var(--clr-text-secondary);"><i data-lucide="user" style="color: #C2185B;"></i> Mon Compte</a>
+      <a href="../../pages/login.html" class="mobile-menu-link" id="mobile-login" style="color: var(--clr-text-secondary);"><i data-lucide="log-in" style="color: #C2185B;"></i> Connexion</a>
+    </nav>
+  </div>
+
+  <main class="cosmetiques-page">
+    <section class="cosmetiques-hero">
+      <div class="container">
+        <h1 class="cosmetiques-hero-title">COSMÉTIQUES DGD</h1>
+        <p class="cosmetiques-hero-subtitle">Beauté Naturelle & Soins Premium</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="boutique-filters">
+        <div class="filter-group">
+          <button class="filter-btn active">Tout</button>
+          <button class="filter-btn">Soins Visage</button>
+          <button class="filter-btn">Soins Corps</button>
+          <button class="filter-btn">Cheveux</button>
+        </div>
+      </div>
+
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=533&fit=crop" alt="Sérum">
+          </div>
+          <div class="product-info">
+            <p class="product-category">Soins Visage</p>
+            <h3 class="product-name">Sérum Éclat Naturel</h3>
+            <div class="product-price">
+              <span class="product-price-current">1,250 HTG</span>
+            </div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=400&h=533&fit=crop" alt="Crème">
+          </div>
+          <div class="product-info">
+            <p class="product-category">Soins Visage</p>
+            <h3 class="product-name">Crème Hydratante Jour</h3>
+            <div class="product-price">
+              <span class="product-price-current">980 HTG</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../../assets/js/supabase-client.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/cart.js"></script>
+  <script src="../../assets/js/dgd-nav-addon.js"></script>
+  <script>
+    lucide.createIcons();
+    
+    // Mobile menu
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileOverlay = document.getElementById('mobile-overlay');
+    const mobileClose = document.getElementById('mobile-close');
+    
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('active');
+      mobileOverlay.classList.toggle('active');
+      document.body.classList.toggle('mobile-nav-open');
+    }
+    
+    mobileToggle?.addEventListener('click', toggleMobileMenu);
+    mobileClose?.addEventListener('click', toggleMobileMenu);
+    mobileOverlay?.addEventListener('click', toggleMobileMenu);
+    
+    if (window.innerWidth <= 1024) mobileToggle.style.display = 'block';
+    window.addEventListener('resize', () => {
+      mobileToggle.style.display = window.innerWidth <= 1024 ? 'block' : 'none';
+    });
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      if (typeof dgdCart !== 'undefined') dgdCart.updateUI();
+    });
+  </script>
+</body>
+</html>

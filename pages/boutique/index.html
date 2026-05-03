@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique - DGD Group</title>
+  <meta name="description" content="Boutique DGD Group - Mode et accessoires premium">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../assets/css/variables.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/main.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/navbar.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/navbar-loader.css">
+  <link rel="stylesheet" href="../../assets/css/mobile-nav.css">
+  <link rel="stylesheet" href="../../assets/css/boutique.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/dgd-nav-addon.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css?v=1">
+  
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js?v=2"></script>
+</head>
+<body>
+  <!-- Glassmorphic Navbar Boutique -->
+  <header style="position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; width: calc(100% - 48px); max-width: 1000px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1.25rem; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 50px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);">
+      <!-- Logo -->
+      <a href="../../index.html" style="display: flex; align-items: center; text-decoration: none; padding: 0.2rem;">
+        <img src="../../assets/DGDLOGO.png" alt="DGD Group" style="height: 36px; width: auto; object-fit: contain;">
+      </a>
+      
+      <!-- Navigation Links -->
+      <nav style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="index.html" style="color: #1a1a1a; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s; background: rgba(212,175,55,0.1);">Boutique</a>
+        <a href="index.html#categories" style="color: #666; text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s;">Catégories</a>
+        <a href="product.html" style="color: #666; text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s;">Nouveautés</a>
+        <a href="index.html#soldes" style="color: #dc3545; text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s;">Soldes</a>
+      </nav>
+      
+      <!-- Actions -->
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="cart.html" title="Panier" style="color: #1a1a1a; position: relative; padding: 0.5rem; border-radius: 50%; transition: all 0.2s; text-decoration: none;">
+          <i data-lucide="shopping-bag" style="width: 20px; height: 20px;"></i>
+          <span id="cart-count" style="position: absolute; top: -2px; right: -2px; background: var(--clr-gold); color: white; font-size: 0.65rem; padding: 2px 5px; border-radius: 10px; font-weight: 600;">0</span>
+        </a>
+        <a href="../../pages/login.html" id="auth-btn" title="Connexion" style="color: #1a1a1a; background: rgba(0,0,0,0.03); padding: 0.5rem; border-radius: 50%; text-decoration: none; display: flex; align-items: center; transition: all 0.2s; border: 1px solid rgba(0,0,0,0.05);">
+          <i data-lucide="user" style="width: 18px; height: 18px;"></i>
+        </a>
+        <a href="../../pages/admin/dashboard.html" id="admin-btn" title="Admin" style="display:none; color: #D4AF37; background: rgba(212,175,55,0.1); padding: 0.5rem; border-radius: 50%; text-decoration: none; border: 1px solid rgba(212,175,55,0.2);">
+          <i data-lucide="settings" style="width: 18px; height: 18px;"></i>
+        </a>
+        <button id="mobile-toggle" style="color: #1a1a1a; background: none; border: none; padding: 0.5rem; cursor: pointer; display: none;">
+          <i data-lucide="menu" style="width: 22px; height: 22px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div style="height: 90px;"></div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay" id="mobile-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu" style="background: white;">
+    <div class="mobile-menu-header" style="border-color: var(--clr-border);">
+      <span style="color: var(--clr-black); font-family: var(--font-display); font-size: 1.25rem;">Boutique</span>
+      <button class="mobile-menu-close" id="mobile-close" style="color: var(--clr-black);">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="mobile-menu-nav">
+      <a href="index.html" class="mobile-menu-link active" style="color: var(--clr-black);">
+        <i data-lucide="shopping-bag" style="color: var(--clr-gold);"></i> Boutique
+      </a>
+      <a href="index.html#categories" class="mobile-menu-link" style="color: var(--clr-text-secondary);">
+        <i data-lucide="grid" style="color: var(--clr-gold);"></i> Catégories
+      </a>
+      <a href="cart.html" class="mobile-menu-link" style="color: var(--clr-text-secondary);">
+        <i data-lucide="shopping-cart" style="color: var(--clr-gold);"></i> Panier
+      </a>
+      <div class="mobile-menu-divider" style="background: var(--clr-border);"></div>
+      <a href="../../index.html" class="mobile-menu-link" style="color: var(--clr-text-secondary);">
+        <i data-lucide="hexagon" style="color: var(--clr-gold);"></i> DGD Group
+      </a>
+      <a href="../../pages/compte.html" class="mobile-menu-link" id="mobile-account" style="color: var(--clr-text-secondary);">
+        <i data-lucide="user" style="color: var(--clr-gold);"></i> Mon Compte
+      </a>
+      <a href="../../pages/login.html" class="mobile-menu-link" id="mobile-login" style="color: var(--clr-text-secondary);">
+        <i data-lucide="log-in" style="color: var(--clr-gold);"></i> Connexion
+      </a>
+    </nav>
+  </div>
+
+  <main class="boutique-page">
+    <!-- Hero -->
+    <section class="boutique-hero">
+      <div class="boutique-hero-image">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&h=900&fit=crop" alt="Boutique DGD">
+      </div>
+      <div class="boutique-hero-overlay"></div>
+      <div class="boutique-hero-content">
+        <h1 class="boutique-hero-title">BOUTIQUE</h1>
+        <p class="boutique-hero-subtitle">Collection Printemps-Été 2025</p>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <div class="container">
+      <div class="boutique-filters">
+        <div class="filter-group">
+          <span class="filter-label">Catégories:</span>
+          <div class="filter-options">
+            <button class="filter-btn active" data-filter="all">Tout</button>
+            <button class="filter-btn" data-filter="robes">Robes</button>
+            <button class="filter-btn" data-filter="chemises">Chemises</button>
+            <button class="filter-btn" data-filter="pantalons">Pantalons</button>
+            <button class="filter-btn" data-filter="accessoires">Accessoires</button>
+            <button class="filter-btn" data-filter="soldes">Soldes</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Trier:</span>
+          <select class="filter-sort">
+            <option value="newest">Plus récent</option>
+            <option value="price-asc">Prix ↑</option>
+            <option value="price-desc">Prix ↓</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="products-grid">
+        <!-- Products loaded dynamically -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav">
+    <div class="mobile-nav-inner">
+      <a href="index.html" class="mobile-nav-item active"><i data-lucide="shopping-bag"></i><span>Boutique</span></a>
+      <a href="index.html#categories" class="mobile-nav-item"><i data-lucide="grid"></i><span>Catégories</span></a>
+      <a href="cart.html" class="mobile-nav-item"><i data-lucide="shopping-cart"></i><span>Panier</span></a>
+      <a href="../compte.html" class="mobile-nav-item"><i data-lucide="user"></i><span>Compte</span></a>
+    </div>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../../assets/js/supabase-client.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/cart.js"></script>
+  <script src="../../assets/js/dgd-nav-addon.js"></script>
+  <script src="../../assets/js/boutique/shop.js"></script>
+  <script>
+    lucide.createIcons();
+    
+    // Mobile toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileOverlay = document.getElementById('mobile-overlay');
+    const mobileClose = document.getElementById('mobile-close');
+    
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('active');
+      mobileOverlay.classList.toggle('active');
+      document.body.classList.toggle('mobile-nav-open');
+    }
+    
+    mobileToggle?.addEventListener('click', toggleMobileMenu);
+    mobileClose?.addEventListener('click', toggleMobileMenu);
+    mobileOverlay?.addEventListener('click', toggleMobileMenu);
+    
+    // Show mobile toggle on small screens
+    if (window.innerWidth <= 1024) {
+      mobileToggle.style.display = 'block';
+    }
+    window.addEventListener('resize', () => {
+      mobileToggle.style.display = window.innerWidth <= 1024 ? 'block' : 'none';
+    });
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof dgdCart !== 'undefined') dgdCart.updateUI();
+    });
+  </script>
+</body>
+</html>

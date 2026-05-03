@@ -1,0 +1,174 @@
+/* DGD Group — Navigation Addon */
+/* Services rollup dropdown + Accueil button injected on all per-service pages */
+
+.dgd-nav-addon {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Base pill style */
+.dgd-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 50px;
+  font-family: var(--font-body, 'Jost', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: none;
+  line-height: 1;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.dgd-nav-pill [data-lucide],
+.dgd-nav-pill svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Light-navbar variants (default) */
+.dgd-nav-home.dgd-light {
+  color: #555;
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+.dgd-nav-home.dgd-light:hover {
+  background: rgba(0, 0, 0, 0.07);
+  color: #1a1a1a;
+}
+
+.dgd-nav-svc-btn.dgd-light {
+  color: #555;
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+.dgd-nav-svc-btn.dgd-light:hover,
+.dgd-nav-svc-btn.dgd-light.open {
+  background: rgba(0, 0, 0, 0.07);
+  color: #1a1a1a;
+}
+
+/* Dark-navbar variants (restaurant, evenementiel) */
+.dgd-nav-home.dgd-dark {
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.dgd-nav-home.dgd-dark:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.dgd-nav-svc-btn.dgd-dark {
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.dgd-nav-svc-btn.dgd-dark:hover,
+.dgd-nav-svc-btn.dgd-dark.open {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+/* Chevron rotation when open */
+.dgd-nav-svc-btn .dgd-chevron {
+  transition: transform 0.2s ease;
+}
+.dgd-nav-svc-btn.open .dgd-chevron {
+  transform: rotate(180deg);
+}
+
+/* Services dropdown wrapper */
+.dgd-svc-wrap {
+  position: relative;
+}
+
+/* Dropdown panel */
+.dgd-svc-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 210px;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.14), 0 4px 16px rgba(0, 0, 0, 0.07);
+  padding: 0.5rem;
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.dgd-svc-panel.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+
+.dgd-svc-panel-title {
+  padding: 0.4rem 0.8rem 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #bbb;
+  font-family: var(--font-body, 'Jost', sans-serif);
+}
+
+.dgd-svc-panel a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  color: #1a1a1a;
+  text-decoration: none;
+  font-family: var(--font-body, 'Jost', sans-serif);
+  font-size: 0.855rem;
+  font-weight: 500;
+  transition: background 0.14s, color 0.14s;
+}
+.dgd-svc-panel a:hover {
+  background: rgba(201, 160, 0, 0.09);
+  color: #B8960C;
+}
+.dgd-svc-panel a [data-lucide],
+.dgd-svc-panel a svg {
+  width: 15px;
+  height: 15px;
+  color: #C9A000;
+  flex-shrink: 0;
+}
+.dgd-svc-panel-divider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.05);
+  margin: 0.35rem 0.6rem;
+}
+
+/* Hide text labels on smaller screens, keep icons */
+@media (max-width: 960px) {
+  .dgd-home-label,
+  .dgd-svc-label {
+    display: none;
+  }
+  .dgd-nav-pill {
+    padding: 0.42rem 0.5rem;
+  }
+}
+
+/* Completely hide on mobile (bottom nav handles navigation) */
+@media (max-width: 768px) {
+  .dgd-nav-addon {
+    display: none !important;
+  }
+}

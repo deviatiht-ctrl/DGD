@@ -1,0 +1,402 @@
+/* DGD Group - Studio Photo/Video Styles */
+/* Dark creative aesthetic with orange accent */
+
+.studio-photo-page {
+  padding-top: 0;
+  padding-bottom: var(--space-3xl);
+  background: #0f0f0f;
+  color: white;
+  min-height: 100vh;
+}
+
+/* Hero */
+.studio-photo-hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: var(--space-2xl);
+}
+
+.studio-photo-hero-image {
+  position: absolute;
+  inset: 0;
+}
+
+.studio-photo-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+.studio-photo-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(45, 45, 45, 0.9) 0%, rgba(255, 107, 53, 0.2) 100%);
+}
+
+.studio-photo-hero-content {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+  max-width: 800px;
+  padding: var(--space-lg);
+}
+
+.studio-photo-hero-label {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--clr-accent-2);
+  margin-bottom: var(--space-md);
+}
+
+.studio-photo-hero-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: var(--fw-heading-bold);
+  margin-bottom: var(--space-md);
+  color: white;
+}
+
+.studio-photo-hero-subtitle {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: var(--space-xl);
+}
+
+/* Portfolio Grid */
+.studio-portfolio {
+  padding: var(--space-3xl) 0;
+}
+
+.portfolio-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.portfolio-header h2 {
+  font-size: 2rem;
+  color: white;
+  margin-bottom: var(--space-sm);
+}
+
+.portfolio-header p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 250px;
+  gap: var(--space-md);
+}
+
+@media (max-width: 1024px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 200px;
+  }
+}
+
+.portfolio-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.portfolio-item:nth-child(3n) {
+  grid-row: span 2;
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.1);
+}
+
+.portfolio-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-md);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.portfolio-item:hover .portfolio-overlay {
+  opacity: 1;
+}
+
+.portfolio-info h4 {
+  font-size: 1rem;
+  color: white;
+  margin-bottom: var(--space-xs);
+}
+
+.portfolio-info p {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* Session Types */
+.studio-sessions {
+  padding: var(--space-3xl) 0;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.sessions-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.sessions-header h2 {
+  font-size: 2rem;
+  color: white;
+  margin-bottom: var(--space-sm);
+}
+
+.sessions-header p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.sessions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+@media (max-width: 900px) {
+  .sessions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sessions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.session-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.session-card:hover {
+  border-color: var(--clr-accent-2);
+  transform: translateY(-4px);
+}
+
+.session-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--space-md);
+  color: var(--clr-accent-2);
+}
+
+.session-name {
+  font-size: 1.25rem;
+  color: white;
+  margin-bottom: var(--space-sm);
+}
+
+.session-desc {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: var(--space-md);
+}
+
+.session-link {
+  color: var(--clr-accent-2);
+  font-size: 0.9rem;
+  font-weight: var(--fw-body-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.session-link:hover {
+  color: #ff8a5c;
+}
+
+/* Packages */
+.photo-packages {
+  padding: var(--space-3xl) 0;
+}
+
+.photo-packages-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: var(--space-2xl);
+}
+
+.photo-packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+@media (max-width: 900px) {
+  .photo-packages-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .photo-packages-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.photo-package-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.photo-package-card:hover {
+  border-color: var(--clr-accent-2);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(255, 107, 53, 0.15);
+}
+
+.photo-package-header {
+  padding: var(--space-lg);
+  background: rgba(255, 107, 53, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.photo-package-type {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--clr-accent-2);
+  margin-bottom: var(--space-xs);
+}
+
+.photo-package-name {
+  font-size: 1.5rem;
+  color: white;
+}
+
+.photo-package-body {
+  padding: var(--space-lg);
+}
+
+.photo-package-price {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: var(--fw-heading-bold);
+  color: var(--clr-accent-2);
+  margin-bottom: var(--space-md);
+}
+
+.photo-package-duration {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.photo-package-duration svg {
+  width: 16px;
+  height: 16px;
+}
+
+.photo-package-deliverables {
+  list-style: none;
+  margin-bottom: var(--space-xl);
+}
+
+.photo-package-deliverables li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.photo-package-deliverables li svg {
+  width: 16px;
+  height: 16px;
+  color: var(--clr-accent-2);
+}
+
+.photo-package-btn {
+  width: 100%;
+  padding: 1rem;
+  background: var(--clr-accent-2);
+  border: none;
+  border-radius: var(--radius-md);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: var(--fw-body-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.photo-package-btn:hover {
+  background: #ff8a5c;
+}
+
+/* Booking Page */
+.photo-booking {
+  padding-top: calc(var(--nav-height) + var(--space-lg));
+  padding-bottom: var(--space-3xl);
+  background: #0f0f0f;
+  min-height: 100vh;
+  color: white;
+}
+
+.photo-booking-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.photo-booking-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.photo-booking-header h1 {
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: var(--space-sm);
+}
+
+.photo-booking-form {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: var(--space-2xl);
+}

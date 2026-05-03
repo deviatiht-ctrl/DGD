@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produits Boutique - Admin DGD</title>
+  <link rel="stylesheet" href="../../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="stylesheet" href="../../../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="admin-mode">
+<div class="admin-page">
+  <main class="admin-main">
+    <div id="mobile-bar"></div>
+    <div class="admin-page-header">
+      <h1 class="admin-page-title">Boutique — Produits</h1>
+      <button class="admin-btn" onclick="openForm()"><i data-lucide="plus"></i> Ajouter</button>
+    </div>
+    <div class="admin-table-container">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Produit</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Actif</th><th class="col-actions">Actions</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="admin-modal-overlay" id="modal">
+  <div class="admin-modal">
+    <div class="admin-modal-header">
+      <h3 class="admin-modal-title" id="modal-title">Ajouter un Produit</h3>
+      <button class="admin-modal-close" onclick="adminCloseModal('modal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="admin-modal-body">
+      <div class="admin-form">
+        <input type="hidden" id="prod-id">
+        <div class="admin-form-group">
+          <label class="admin-form-label">Nom *</label>
+          <input type="text" id="prod-name" class="admin-form-input" required>
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-form-label">Description</label>
+          <textarea id="prod-desc" class="admin-form-textarea"></textarea>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-form-label">Catégorie *</label>
+            <select id="prod-cat" class="admin-form-select">
+              <option value="">Choisir...</option>
+              <option value="vetements">Vêtements</option>
+              <option value="accessoires">Accessoires</option>
+              <option value="sacs">Sacs</option>
+              <option value="chaussures">Chaussures</option>
+              <option value="autres">Autres</option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-form-label">Tailles (séparées par virgule)</label>
+            <input type="text" id="prod-sizes" class="admin-form-input" placeholder="XS, S, M, L, XL">
+          </div>
+        </div>
+        <div class="admin-form-row">
+          <div class="admin-form-group">
+            <label class="admin-form-label">Prix (HTG) *</label>
+            <input type="number" id="prod-price" class="admin-form-input" min="0">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-form-label">Stock</label>
+            <input type="number" id="prod-stock" class="admin-form-input" min="0" value="0">
+          </div>
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-form-label">Photos du Produit</label>
+          <div id="img-upload-html"></div>
+        </div>
+        <div class="admin-form-group" style="flex-direction:row;align-items:center;gap:1rem;">
+          <label class="admin-form-label" style="margin:0;">Actif</label>
+          <label class="admin-toggle"><input type="checkbox" id="prod-active" checked><span class="admin-toggle-slider"></span></label>
+        </div>
+      </div>
+    </div>
+    <div class="admin-modal-footer">
+      <button class="admin-btn admin-btn-outline" onclick="adminCloseModal('modal')">Annuler</button>
+      <button class="admin-btn" onclick="saveProduct()"><i data-lucide="save"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../../../assets/js/supabase-client.js"></script>
+<script src="../../../assets/js/auth.js"></script>
+<script src="../../../assets/js/admin/admin-layout.js"></script>
+<script>
+  lucide.createIcons();
+  document.getElementById('mobile-bar').innerHTML = adminMobileHeader('Produits Boutique');
+  document.getElementById('img-upload-html').innerHTML = AdminImageUpload.render('prod-imgs','dgd-boutique',true);
+  window.onAdminReady = loadProducts;
+  initAdminPage();
+
+  async function loadProducts() {
+    const tbody = document.getElementById('tbody');
+    tbody.innerHTML = '<tr><td colspan="6" class="admin-loading">Chargement…</td></tr>';
+    const { data, error } = await window.db.from('dgd_boutique_products').select('*').order('created_at', { ascending: false });
+    if (error || !data?.length) {
+      tbody.innerHTML = '<tr><td colspan="6"><div class="admin-empty"><i data-lucide="package-open"></i><p>Aucun produit</p></div></td></tr>';
+      lucide.createIcons(); return;
+    }
+    tbody.innerHTML = data.map(p => `<tr>
+      <td style="color:#fff;font-weight:500;">${p.name}</td>
+      <td>${p.category || '—'}</td>
+      <td>${(p.price||0).toLocaleString()} HTG</td>
+      <td>${p.stock ?? '—'}</td>
+      <td>${p.is_active ? '<span class="badge badge-confirmed">Oui</span>' : '<span class="badge badge-cancelled">Non</span>'}</td>
+      <td class="col-actions"><div class="admin-table-actions">
+        <button class="admin-table-btn" onclick='editProduct(${JSON.stringify(p)})' title="Modifier"><i data-lucide="pencil"></i></button>
+        <button class="admin-table-btn" onclick="deleteProduct('${p.id}')" title="Supprimer" style="border-color:#dc3545;color:#dc3545;"><i data-lucide="trash-2"></i></button>
+      </div></td>
+    </tr>`).join('');
+    lucide.createIcons();
+  }
+
+  function openForm(item) {
+    document.getElementById('prod-id').value    = item?.id || '';
+    document.getElementById('prod-name').value  = item?.name || '';
+    document.getElementById('prod-desc').value  = item?.description || '';
+    document.getElementById('prod-cat').value   = item?.category || '';
+    document.getElementById('prod-sizes').value = (item?.sizes || []).join(', ');
+    document.getElementById('prod-price').value = item?.price || '';
+    document.getElementById('prod-stock').value = item?.stock ?? 0;
+    AdminImageUpload.init('prod-imgs', item?.images || []);
+    document.getElementById('prod-active').checked = item ? item.is_active : true;
+    document.getElementById('modal-title').textContent = item ? 'Modifier le Produit' : 'Ajouter un Produit';
+    adminOpenModal('modal'); lucide.createIcons();
+  }
+  function editProduct(item) { openForm(item); }
+
+  async function saveProduct() {
+    const id   = document.getElementById('prod-id').value;
+    const name = document.getElementById('prod-name').value.trim();
+    const cat  = document.getElementById('prod-cat').value;
+    if (!name || !cat) { alert('Nom et catégorie requis.'); return; }
+    const payload = {
+      name, category: cat,
+      description: document.getElementById('prod-desc').value.trim(),
+      sizes: document.getElementById('prod-sizes').value.split(',').map(s=>s.trim()).filter(Boolean),
+      price: parseFloat(document.getElementById('prod-price').value) || 0,
+      stock: parseInt(document.getElementById('prod-stock').value) || 0,
+      images: AdminImageUpload.getUrls('prod-imgs'),
+      is_active: document.getElementById('prod-active').checked,
+    };
+    const { error } = id
+      ? await window.db.from('dgd_boutique_products').update(payload).eq('id', id)
+      : await window.db.from('dgd_boutique_products').insert(payload);
+    if (error) { alert('Erreur: ' + error.message); return; }
+    adminCloseModal('modal'); loadProducts();
+  }
+
+  async function deleteProduct(id) {
+    if (!adminConfirm('Supprimer ce produit ?')) return;
+    const { error } = await window.db.from('dgd_boutique_products').delete().eq('id', id);
+    if (error) alert('Erreur: ' + error.message); else loadProducts();
+  }
+</script>
+</body></html>

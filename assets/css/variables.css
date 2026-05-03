@@ -1,0 +1,131 @@
+/* DGD Group - Global CSS Variables */
+/* Primary: White base with luxury black and gold accents */
+
+:root {
+  /* Core Colors */
+  --clr-bg: #FFFFFF;
+  --clr-black: #0A0A0A;
+  --clr-gold: #C9A000;
+  --clr-text: #0A0A0A;
+  --clr-text-secondary: #5A5A5A;
+  --clr-border: #E8E3DC;
+  --clr-error: #DC3545;
+  --clr-success: #28A745;
+  --clr-warning: #FFC107;
+  
+  /* Service Accent Colors (overridden via body class) */
+  --clr-accent: #0A0A0A;
+  --clr-accent-2: #C9A000;
+  --clr-accent-light: rgba(201, 160, 0, 0.1);
+  
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* Font Weights */
+  --fw-heading: 500;
+  --fw-heading-bold: 700;
+  --fw-body-light: 300;
+  --fw-body: 400;
+  --fw-body-medium: 500;
+  
+  /* Spacing (8px grid) */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  
+  /* Border Radius */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+  --shadow-gold: 0 4px 20px rgba(201, 160, 0, 0.3);
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  
+  /* Container */
+  --container-max: 1400px;
+  --container-padding: 1.5rem;
+  
+  /* Navbar */
+  --nav-height: 72px;
+  --nav-mobile-height: 64px;
+  
+  /* Z-index scale */
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+}
+
+/* Service-Specific Accent Colors */
+body.service-boutique {
+  --clr-accent: #0A0A0A;
+  --clr-accent-2: #C9A000;
+  --radius-lg: 4px;
+}
+
+body.service-spa {
+  --clr-accent: #7C5C8A;
+  --clr-accent-2: #D4B8DC;
+  --clr-accent-light: rgba(124, 92, 138, 0.1);
+  --radius-lg: 16px;
+}
+
+body.service-restaurant {
+  --clr-accent: #8B2500;
+  --clr-accent-2: #C9A000;
+  --clr-accent-light: rgba(139, 37, 0, 0.1);
+  --radius-lg: 16px;
+}
+
+body.service-studio-enr {
+  --clr-accent: #1A1A2E;
+  --clr-accent-2: #E94560;
+  --clr-accent-light: rgba(233, 69, 96, 0.1);
+  --radius-lg: 8px;
+}
+
+body.service-cosmetiques {
+  --clr-accent: #C0696F;
+  --clr-accent-2: #F4C5C8;
+  --clr-accent-light: rgba(192, 105, 111, 0.1);
+  --radius-lg: 12px;
+}
+
+body.service-evenementiel {
+  --clr-accent: #1B4D72;
+  --clr-accent-2: #C9A000;
+  --clr-accent-light: rgba(27, 77, 114, 0.1);
+  --radius-lg: 12px;
+}
+
+body.service-studio-photo {
+  --clr-accent: #2D2D2D;
+  --clr-accent-2: #FF6B35;
+  --clr-accent-light: rgba(255, 107, 53, 0.1);
+  --radius-lg: 8px;
+}
+
+/* Dark mode / Admin panel */
+body.admin-mode {
+  --clr-bg: #0F0F0F;
+  --clr-text: #FFFFFF;
+  --clr-text-secondary: #A0A0A0;
+  --clr-border: #2A2A2A;
+}

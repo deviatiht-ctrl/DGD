@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - DGD Group</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/navbar-loader.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+  
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="admin-mode">
+  <div class="admin-page">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <a href="../../index.html" class="admin-logo">
+          <i data-lucide="hexagon" style="width:36px;height:36px;color:var(--clr-gold)"></i>
+          <span>Admin DGD</span>
+        </a>
+      </div>
+      
+      <nav class="admin-sidebar-nav">
+        <div class="admin-nav-section">
+          <div class="admin-nav-title">Services</div>
+          <a href="boutique/produits.html" class="admin-nav-link"><i data-lucide="shopping-bag"></i> Boutique</a>
+          <a href="spa/services.html" class="admin-nav-link"><i data-lucide="sparkles"></i> Spa</a>
+          <a href="restaurant/menu.html" class="admin-nav-link"><i data-lucide="utensils-crossed"></i> Restaurant</a>
+          <a href="studio-enr/reservations.html" class="admin-nav-link"><i data-lucide="mic"></i> Studio Enr.</a>
+          <a href="cosmetiques/produits.html" class="admin-nav-link"><i data-lucide="flower-2"></i> Cosmétiques</a>
+          <a href="evenementiel/demandes.html" class="admin-nav-link"><i data-lucide="party-popper"></i> Événementiel</a>
+          <a href="studio-photo/reservations.html" class="admin-nav-link"><i data-lucide="camera"></i> Studio Photo</a>
+        </div>
+        
+        <div class="admin-nav-section">
+          <div class="admin-nav-title">Gestion</div>
+          <a href="clients.html" class="admin-nav-link"><i data-lucide="users"></i> Clients</a>
+          <a href="parametres.html" class="admin-nav-link"><i data-lucide="settings"></i> Paramètres</a>
+        </div>
+      </nav>
+      
+      <div class="admin-sidebar-footer">
+        <button class="admin-logout-btn" onclick="logout()">
+          <i data-lucide="log-out"></i>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Tableau de Bord</h1>
+        <div class="admin-header-actions">
+          <span id="current-date"></span>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="admin-stats">
+        <div class="admin-stat-card">
+          <div class="admin-stat-label">Revenus Aujourd'hui</div>
+          <div class="admin-stat-value">45,200 HTG</div>
+          <div class="admin-stat-change positive">+12% vs hier</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-label">Réservations en Attente</div>
+          <div class="admin-stat-value">8</div>
+          <div class="admin-stat-change">Nouveau</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-label">Commandes Boutique</div>
+          <div class="admin-stat-value">12</div>
+          <div class="admin-stat-change positive">+5% vs hier</div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-label">Nouveaux Clients</div>
+          <div class="admin-stat-value">5</div>
+          <div class="admin-stat-change positive">+2 aujourd'hui</div>
+        </div>
+      </div>
+
+      <!-- Service Panels -->
+      <div class="admin-panels">
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <h3 class="admin-panel-title"><i data-lucide="sparkles"></i> Spa - Réservations Aujourd'hui</h3>
+          </div>
+          <div class="admin-panel-body">
+            <table class="admin-mini-table">
+              <tr><td class="col-main">Soin Visage Signature</td><td class="col-meta">14:00</td><td class="col-status"><span class="badge badge-confirmed">Confirmé</span></td></tr>
+              <tr><td class="col-main">Massage Relaxant</td><td class="col-meta">16:00</td><td class="col-status"><span class="badge badge-pending">En attente</span></td></tr>
+            </table>
+          </div>
+          <div class="admin-panel-footer">
+            <a href="spa/reservations.html" class="admin-panel-link">Voir toutes les réservations →</a>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <h3 class="admin-panel-title"><i data-lucide="utensils-crossed"></i> Restaurant - Tables Ce Soir</h3>
+          </div>
+          <div class="admin-panel-body">
+            <table class="admin-mini-table">
+              <tr><td class="col-main">Famille Pierre</td><td class="col-meta">4 pers. 19:00</td><td class="col-status"><span class="badge badge-confirmed">Confirmé</span></td></tr>
+              <tr><td class="col-main">M. Dubois</td><td class="col-meta">2 pers. 20:00</td><td class="col-status"><span class="badge badge-pending">En attente</span></td></tr>
+            </table>
+          </div>
+          <div class="admin-panel-footer">
+            <a href="restaurant/reservations.html" class="admin-panel-link">Voir toutes les réservations →</a>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <h3 class="admin-panel-title"><i data-lucide="shopping-bag"></i> Boutique - Commandes Récentes</h3>
+          </div>
+          <div class="admin-panel-body">
+            <table class="admin-mini-table">
+              <tr><td class="col-main">#DGD-240430-ABC123</td><td class="col-meta">2,400 HTG</td><td class="col-status"><span class="badge badge-confirmed">Payée</span></td></tr>
+              <tr><td class="col-main">#DGD-240430-XYZ789</td><td class="col-meta">1,850 HTG</td><td class="col-status"><span class="badge badge-pending">En attente</span></td></tr>
+            </table>
+          </div>
+          <div class="admin-panel-footer">
+            <a href="boutique/commandes.html" class="admin-panel-link">Voir toutes les commandes →</a>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <h3 class="admin-panel-title"><i data-lucide="mic"></i> Studio - Sessions à Venir</h3>
+          </div>
+          <div class="admin-panel-body">
+            <table class="admin-mini-table">
+              <tr><td class="col-main">Demi-Journée Enregistrement</td><td class="col-meta">Demain 10:00</td><td class="col-status"><span class="badge badge-confirmed">Confirmé</span></td></tr>
+            </table>
+          </div>
+          <div class="admin-panel-footer">
+            <a href="studio-enr/reservations.html" class="admin-panel-link">Voir toutes les sessions →</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../../assets/js/supabase-client.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/admin/dashboard.js"></script>
+  <script>
+    lucide.createIcons();
+    document.getElementById('current-date').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    
+    function logout() {
+      dgdAuth.signOut().then(() => {
+        window.location.href = '../../index.html';
+      });
+    }
+    
+    // Hide content until auth resolves (prevents flash before redirect)
+    document.querySelector('.admin-page').style.visibility = 'hidden';
+
+    // Check admin access AFTER async init() completes
+    window.addEventListener('dgdAuthReady', function onAuthReady() {
+      window.removeEventListener('dgdAuthReady', onAuthReady);
+      if (!dgdAuth.isAdmin) {
+        window.location.href = '../../index.html';
+        return;
+      }
+      document.querySelector('.admin-page').style.visibility = 'visible';
+    }, { once: true });
+  </script>
+</body>
+</html>

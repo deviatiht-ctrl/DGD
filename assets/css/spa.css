@@ -1,0 +1,394 @@
+/* DGD Group - SPA & Beaute Styles */
+/* Elegant spa aesthetic with violet accents */
+
+.spa-page {
+  padding-top: 0;
+  padding-bottom: var(--space-3xl);
+}
+
+/* Hero */
+.spa-hero {
+  position: relative;
+  height: 70vh;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: var(--space-2xl);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.spa-hero-image {
+  position: absolute;
+  inset: 0;
+}
+
+.spa-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spa-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(124, 92, 138, 0.7) 0%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.spa-hero-content {
+  position: relative;
+  text-align: center;
+  color: white;
+  z-index: 1;
+  max-width: 700px;
+  padding: var(--space-lg);
+}
+
+.spa-hero-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: var(--fw-heading-bold);
+  margin-bottom: var(--space-md);
+  color: white;
+}
+
+.spa-hero-subtitle {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: var(--space-xl);
+}
+
+/* Category Filter */
+.spa-categories {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-2xl);
+  flex-wrap: wrap;
+}
+
+.spa-category-btn {
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  color: var(--clr-text);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.spa-category-btn:hover,
+.spa-category-btn.active {
+  background: var(--clr-accent);
+  border-color: var(--clr-accent);
+  color: white;
+}
+
+/* Services Grid */
+.spa-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+@media (max-width: 1024px) {
+  .spa-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .spa-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Service Card */
+.spa-service-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.spa-service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.spa-service-image {
+  aspect-ratio: 16/10;
+  background: linear-gradient(135deg, var(--clr-accent-light) 0%, #f8f8f8 100%);
+  overflow: hidden;
+}
+
+.spa-service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spa-service-content {
+  padding: var(--space-lg);
+}
+
+.spa-service-category {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--clr-accent);
+  margin-bottom: var(--space-xs);
+}
+
+.spa-service-name {
+  font-size: 1.35rem;
+  margin-bottom: var(--space-sm);
+}
+
+.spa-service-description {
+  font-size: 0.95rem;
+  color: var(--clr-text-secondary);
+  margin-bottom: var(--space-md);
+  line-height: 1.6;
+}
+
+.spa-service-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  font-size: 0.9rem;
+}
+
+.spa-service-meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--clr-text-secondary);
+}
+
+.spa-service-meta-item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--clr-accent);
+}
+
+.spa-service-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--clr-border);
+}
+
+.spa-service-price {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: var(--fw-heading-bold);
+  color: var(--clr-accent);
+}
+
+.spa-service-btn {
+  padding: 0.75rem 1.5rem;
+  background: var(--clr-accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: var(--fw-body-medium);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.spa-service-btn:hover {
+  background: var(--clr-black);
+}
+
+/* Reservation Page */
+.spa-reservation.spa-page {
+  padding-top: 0;
+  padding-bottom: var(--space-3xl);
+}
+
+.reservation-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.reservation-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.reservation-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-sm);
+}
+
+/* Booking Steps */
+.booking-steps {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+}
+
+.booking-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--clr-text-secondary);
+}
+
+.booking-step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--clr-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--fw-body-medium);
+  transition: all var(--transition-fast);
+}
+
+.booking-step.active .booking-step-number,
+.booking-step.completed .booking-step-number {
+  background: var(--clr-accent);
+  color: white;
+}
+
+.booking-step-label {
+  font-size: 0.9rem;
+}
+
+/* Booking Form */
+.booking-form {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-md);
+}
+
+.booking-step-content {
+  display: none;
+}
+
+.booking-step-content.active {
+  display: block;
+}
+
+.booking-step-title {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-lg);
+}
+
+/* Service Selection */
+.service-selection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+@media (max-width: 600px) {
+  .service-selection-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.service-selection-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border: 2px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.service-selection-card:hover,
+.service-selection-card.selected {
+  border-color: var(--clr-accent);
+  background: var(--clr-accent-light);
+}
+
+.service-selection-image {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.service-selection-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-selection-info h4 {
+  font-size: 1rem;
+  margin-bottom: var(--space-xs);
+}
+
+.service-selection-price {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-heading-bold);
+  color: var(--clr-accent);
+}
+
+/* Date & Time Selection */
+.date-picker-wrapper {
+  margin-bottom: var(--space-lg);
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+}
+
+@media (max-width: 600px) {
+  .time-slots {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.time-slot {
+  padding: 0.75rem;
+  background: transparent;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.time-slot:hover:not(:disabled) {
+  border-color: var(--clr-accent);
+}
+
+.time-slot.selected {
+  background: var(--clr-accent);
+  border-color: var(--clr-accent);
+  color: white;
+}
+
+.time-slot:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: var(--clr-border);
+}
+
+/* Form Navigation */
+.booking-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--clr-border);
+}

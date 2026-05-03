@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réserver - Studio Photo DGD Group</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/navbar.css">
+  <link rel="stylesheet" href="../../assets/css/navbar-loader.css">
+  <link rel="stylesheet" href="../../assets/css/studio-photo.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css?v=1">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+  <script src="../../assets/js/navbar-loader.js"></script>
+
+  <main class="photo-reservation-page">
+    <div class="container booking-container">
+      <div class="reservation-header">
+        <h1>Réserver une Session Photo</h1>
+        <p>Choisissez votre forfait et réservez en ligne</p>
+      </div>
+
+      <form class="booking-form" id="photo-booking-form">
+        <div class="form-group">
+          <label class="form-label">Type de Session *</label>
+          <select class="form-select" id="session-type" required>
+            <option value="">Choisir...</option>
+            <option value="portrait">Portrait Pro - 2,500 HTG</option>
+            <option value="studio">Séance Studio (1h) - 4,000 HTG</option>
+            <option value="couple">Séance Couple - 5,500 HTG</option>
+            <option value="family">Séance Famille - 6,500 HTG</option>
+            <option value="mariage">Forfait Mariage - 25,000 HTG</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Date Souhaitée *</label>
+            <input type="date" class="form-input" id="booking-date" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Heure *</label>
+            <select class="form-select" id="booking-time" required>
+              <option value="">Choisir...</option>
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Nom Complet *</label>
+          <input type="text" class="form-input" id="client-name" placeholder="Votre nom" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email *</label>
+            <input type="email" class="form-input" id="client-email" placeholder="votre@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Téléphone *</label>
+            <input type="tel" class="form-input" id="client-phone" placeholder="+509" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Type d'Événement / Description</label>
+          <textarea class="form-textarea" id="booking-notes" placeholder="Décrivez vos besoins..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mode de Paiement</label>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="arrival" checked>
+              <span class="payment-option-content">
+                <i data-lucide="banknote"></i>
+                <span>Payer sur place</span>
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="moncash">
+              <span class="payment-option-content">
+                <i data-lucide="smartphone"></i>
+                <span>MonCash</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full" style="margin-top:var(--space-lg);padding:1rem">
+          Confirmer la Réservation
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../../assets/js/supabase-client.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script>
+    lucide.createIcons();
+    
+    // Auth UI
+    function updateAuthUI() {
+      const authBtn = document.getElementById('auth-btn');
+      const adminBtn = document.getElementById('admin-btn');
+      if (dgdAuth.isAuthenticated()) {
+        if (authBtn) {
+          authBtn.innerHTML = '<i data-lucide="log-out"></i>';
+          authBtn.title = 'Déconnexion';
+          authBtn.onclick = () => dgdAuth.signOut().then(() => location.reload());
+        }
+        if (dgdAuth.isAdmin && adminBtn) adminBtn.style.display = 'flex';
+      }
+    }
+    document.addEventListener('DOMContentLoaded', () => setTimeout(updateAuthUI, 100));
+    
+    // Set min date to today
+    document.getElementById('booking-date').min = new Date().toISOString().split('T')[0];
+    
+    document.getElementById('photo-booking-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      alert('Réservation confirmée! Un email de confirmation vous sera envoyé.');
+      window.location.href = '../compte.html';
+    });
+  </script>
+</body>
+</html>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../../assets/js/supabase-client.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/navbar-loader.js"></script>
+  <script>
+    lucide.createIcons();
+    
+    // Set min date to today
+    document.getElementById('booking-date').min = new Date().toISOString().split('T')[0];
+    
+    document.getElementById('photo-booking-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      alert('Réservation confirmée! Un email de confirmation vous sera envoyé.');
+      window.location.href = '../compte.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+/* DGD Group Hub - Service Selector Page */
+/* Main landing page styles */
+
+.hub-page {
+  min-height: 100vh;
+  background: var(--clr-bg);
+  padding-top: 0;
+  padding-bottom: var(--space-3xl);
+}
+
+/* Hero Section */
+.hub-hero {
+  text-align: center;
+  padding: var(--space-2xl) 0 var(--space-3xl);
+}
+
+.hub-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.hub-logo svg {
+  width: 64px;
+  height: 64px;
+  color: var(--clr-gold);
+}
+
+.hub-logo-text {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-heading-bold);
+  font-size: 3rem;
+  letter-spacing: 0.1em;
+}
+
+.hub-tagline {
+  font-size: 1.25rem;
+  color: var(--clr-text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.hub-subtitle {
+  font-size: 1rem;
+  color: var(--clr-text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Service Grid */
+.hub-services {
+  padding-bottom: var(--space-3xl);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+@media (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Service Card */
+.service-card {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.service-card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.service-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.service-card:hover .service-card-image img {
+  transform: scale(1.08);
+}
+
+.service-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  transition: background var(--transition-base);
+}
+
+.service-card:hover .service-card-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.6) 50%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+}
+
+.service-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-xl);
+  color: white;
+  transform: translateY(20px);
+  transition: transform var(--transition-base);
+}
+
+.service-card:hover .service-card-content {
+  transform: translateY(0);
+}
+
+.service-card-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-md);
+  color: var(--clr-gold);
+}
+
+.service-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: var(--fw-heading-bold);
+  margin-bottom: var(--space-xs);
+  color: white;
+}
+
+.service-card-desc {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: var(--space-md);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all var(--transition-base) 0.1s;
+}
+
+.service-card:hover .service-card-desc {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--clr-gold);
+  font-weight: var(--fw-body-medium);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all var(--transition-base) 0.15s;
+}
+
+.service-card:hover .service-card-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-card-btn svg {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--transition-fast);
+}
+
+.service-card:hover .service-card-btn svg {
+  transform: translateX(4px);
+}
+
+/* About Section */
+.hub-about {
+  background: var(--clr-black);
+  color: white;
+  padding: var(--space-3xl) 0;
+}
+
+.hub-about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .hub-about-content {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+}
+
+.hub-about-text h2 {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-md);
+  color: white;
+}
+
+.hub-about-text p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: var(--space-md);
+  line-height: 1.8;
+}
+
+.hub-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+}
+
+.hub-stat {
+  text-align: center;
+  padding: var(--space-lg);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+}
+
+.hub-stat-value {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: var(--fw-heading-bold);
+  color: var(--clr-gold);
+  margin-bottom: var(--space-xs);
+}
+
+.hub-stat-label {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Contact Section */
+.hub-contact {
+  padding: var(--space-3xl) 0;
+  text-align: center;
+}
+
+.hub-contact h2 {
+  margin-bottom: var(--space-md);
+}
+
+.hub-contact-info {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
+}
+
+.hub-contact-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--clr-text-secondary);
+}
+
+.hub-contact-item svg {
+  width: 20px;
+  height: 20px;
+  color: var(--clr-gold);
+}
+
+@media (max-width: 768px) {
+  .hub-contact-info {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+}

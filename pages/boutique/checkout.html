@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commande - Boutique DGD Group</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../assets/css/variables.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/main.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/navbar.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/navbar-loader.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/boutique.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/dgd-nav-addon.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css?v=1">
+  
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js?v=2"></script>
+
+  <style>
+    .checkout-page { background: #f8f8f8; min-height: 100vh; padding-bottom: 3rem; }
+
+    /* Steps */
+    .checkout-steps {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; margin: 0 auto 2.5rem; max-width: 480px; padding: 0 1rem;
+    }
+    .step { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; flex: 1; position: relative; }
+    .step:not(:last-child)::after {
+      content: ''; position: absolute; top: 16px; left: calc(50% + 16px);
+      width: calc(100% - 32px); height: 2px; background: #e0e0e0; z-index: 0;
+    }
+    .step.done:not(:last-child)::after { background: #D4AF37; }
+    .step-circle {
+      width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 0.8rem; font-weight: 600; z-index: 1;
+      background: #e0e0e0; color: #999; transition: all 0.3s;
+    }
+    .step.active .step-circle { background: #D4AF37; color: #fff; box-shadow: 0 0 0 4px rgba(212,175,55,0.2); }
+    .step.done .step-circle { background: #D4AF37; color: #fff; }
+    .step-label { font-size: 0.7rem; color: #999; font-weight: 500; text-align: center; }
+    .step.active .step-label, .step.done .step-label { color: #D4AF37; }
+
+    /* Layout */
+    .checkout-grid { display: grid; grid-template-columns: 1fr 380px; gap: 1.75rem; align-items: start; }
+
+    /* Sections */
+    .checkout-section {
+      background: #fff; border-radius: 16px; padding: 1.75rem;
+      border: 1px solid rgba(0,0,0,0.06); margin-bottom: 1.25rem;
+    }
+    .checkout-section h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.25rem;
+      color: #1a1a1a; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .checkout-section h3 i { width: 18px; height: 18px; color: #D4AF37; }
+
+    /* Form */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-label { font-size: 0.825rem; font-weight: 500; color: #444; }
+    .form-input {
+      width: 100%; padding: 0.75rem 1rem; border: 1px solid #e0e0e0; border-radius: 10px;
+      font-family: 'Jost', sans-serif; font-size: 0.95rem; color: #1a1a1a;
+      background: #fafafa; transition: all 0.2s;
+    }
+    .form-input:focus { outline: none; border-color: #D4AF37; background: #fff; box-shadow: 0 0 0 3px rgba(212,175,55,0.1); }
+    .form-input::placeholder { color: #bbb; }
+
+    /* Payment options */
+    .payment-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    .pay-opt {
+      position: relative; cursor: pointer;
+    }
+    .pay-opt input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+    .pay-opt-inner {
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      padding: 1rem 0.5rem; border: 2px solid #e8e8e8; border-radius: 12px;
+      transition: all 0.2s; text-align: center; background: #fafafa;
+    }
+    .pay-opt input:checked + .pay-opt-inner {
+      border-color: #D4AF37; background: #fdf8ec;
+      box-shadow: 0 0 0 3px rgba(212,175,55,0.1);
+    }
+    .pay-opt-inner i { width: 24px; height: 24px; color: #888; }
+    .pay-opt input:checked + .pay-opt-inner i { color: #D4AF37; }
+    .pay-opt-name { font-size: 0.8rem; font-weight: 600; color: #555; }
+    .pay-opt input:checked + .pay-opt-inner .pay-opt-name { color: #C9A000; }
+
+    /* Payment instructions box */
+    .payment-instructions {
+      display: none; margin-top: 1rem; padding: 1rem 1.25rem;
+      background: linear-gradient(135deg, #fdf8ec, #fffef5);
+      border: 1px solid rgba(212,175,55,0.3); border-radius: 12px;
+    }
+    .payment-instructions.visible { display: block; }
+    .pay-instr-title { font-size: 0.875rem; font-weight: 600; color: #C9A000; margin-bottom: 0.5rem; }
+    .pay-number {
+      font-size: 1.5rem; font-weight: 700; color: #1a1a1a;
+      letter-spacing: 0.05em; font-family: 'Cormorant Garamond', serif;
+    }
+    .pay-instr-steps { margin-top: 0.75rem; }
+    .pay-instr-steps li {
+      list-style: decimal; list-style-position: inside;
+      font-size: 0.825rem; color: #555; padding: 0.2rem 0;
+    }
+
+    /* Proof upload */
+    .proof-upload-area {
+      display: none; margin-top: 1rem;
+      border: 2px dashed #e0e0e0; border-radius: 12px;
+      padding: 1.25rem; text-align: center; cursor: pointer;
+      transition: all 0.2s; background: #fafafa;
+    }
+    .proof-upload-area.visible { display: block; }
+    .proof-upload-area:hover { border-color: #D4AF37; background: #fdf8ec; }
+    .proof-upload-area.has-file { border-color: #28A745; background: #f0fff4; }
+    .proof-upload-area i { width: 32px; height: 32px; color: #bbb; margin-bottom: 0.5rem; }
+    .proof-upload-area.has-file i { color: #28A745; }
+    #proof-file { display: none; }
+    .proof-label { font-size: 0.85rem; color: #777; }
+    .proof-label strong { color: #D4AF37; }
+
+    /* Error */
+    .checkout-error {
+      display: none; background: #fff0f0; border: 1px solid #ffcdd2;
+      color: #c62828; border-radius: 10px; padding: 0.875rem 1rem;
+      font-size: 0.875rem; margin-bottom: 1rem;
+    }
+
+    /* Summary card */
+    .summary-card {
+      background: #fff; border-radius: 16px; padding: 1.75rem;
+      border: 1px solid rgba(0,0,0,0.06); position: sticky; top: 100px;
+    }
+    .summary-card h3 {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+      color: #1a1a1a; margin-bottom: 1.25rem; padding-bottom: 0.875rem;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .summary-item {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 0.625rem 0; border-bottom: 1px solid #f5f5f5; gap: 1rem;
+    }
+    .summary-item-name { font-size: 0.875rem; color: #333; }
+    .summary-item-qty { font-size: 0.75rem; color: #999; margin-top: 0.15rem; }
+    .summary-item-price { font-size: 0.875rem; font-weight: 600; color: #1a1a1a; white-space: nowrap; }
+    .summary-totals { margin-top: 1rem; }
+    .summary-row { display: flex; justify-content: space-between; padding: 0.4rem 0; font-size: 0.875rem; }
+    .summary-row span:first-child { color: #666; }
+    .summary-row span:last-child { font-weight: 500; color: #1a1a1a; }
+    .summary-total {
+      display: flex; justify-content: space-between; padding: 1rem 0 0;
+      margin-top: 0.5rem; border-top: 2px solid #f0f0f0;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600;
+    }
+    .summary-total span:last-child { color: #D4AF37; }
+
+    /* CTA Button */
+    .btn-place-order {
+      width: 100%; margin-top: 1.25rem; padding: 1rem;
+      background: linear-gradient(135deg, #D4AF37, #C9A000);
+      color: #fff; border: none; border-radius: 50px; cursor: pointer;
+      font-family: 'Jost', sans-serif; font-weight: 600; font-size: 1rem;
+      letter-spacing: 0.05em; transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      box-shadow: 0 4px 20px rgba(212,175,55,0.3);
+    }
+    .btn-place-order:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212,175,55,0.4); }
+    .btn-place-order:disabled { opacity: 0.6; transform: none; cursor: not-allowed; }
+
+    /* Security badge */
+    .security-note {
+      text-align: center; margin-top: 1rem; font-size: 0.75rem;
+      color: #999; display: flex; align-items: center; justify-content: center; gap: 0.35rem;
+    }
+    .security-note i { width: 14px; height: 14px; color: #28A745; }
+
+    /* Success screen */
+    .order-success {
+      display: none; text-align: center; padding: 3rem 2rem;
+    }
+    .order-success.visible { display: block; }
+    .success-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, #D4AF37, #C9A000);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    .success-icon i { width: 40px; height: 40px; color: #fff; }
+
+    @media (max-width: 900px) {
+      .checkout-grid { grid-template-columns: 1fr; }
+      .summary-card { position: static; }
+    }
+    @media (max-width: 480px) {
+      .checkout-section { padding: 1.25rem; border-radius: 12px; }
+      .payment-methods { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .checkout-steps { gap: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Glassmorphic Navbar Boutique -->
+  <header style="position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; width: calc(100% - 48px); max-width: 1000px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1.25rem; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 50px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);">
+      <a href="../../index.html" style="display: flex; align-items: center; text-decoration: none; padding: 0.2rem;">
+        <img src="../../assets/DGDLOGO.png" alt="DGD Group" style="height: 36px; width: auto; object-fit: contain;">
+      </a>
+      <nav style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="index.html" style="color: #666; text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px;">Boutique</a>
+        <a href="cart.html" style="color: #666; text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px;">Panier</a>
+        <a href="checkout.html" style="color: #1a1a1a; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; background: rgba(212,175,55,0.12);">Commande</a>
+      </nav>
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="../login.html" id="auth-btn" title="Connexion" style="color: #1a1a1a; background: rgba(0,0,0,0.03); padding: 0.5rem; border-radius: 50%; text-decoration: none; display: flex; align-items: center; border: 1px solid rgba(0,0,0,0.05);">
+          <i data-lucide="user" style="width: 18px; height: 18px;"></i>
+        </a>
+        <a href="../admin/dashboard.html" id="admin-btn" title="Admin" style="display:none; color: #D4AF37; background: rgba(212,175,55,0.1); padding: 0.5rem; border-radius: 50%; text-decoration: none; border: 1px solid rgba(212,175,55,0.2);">
+          <i data-lucide="settings" style="width: 18px; height: 18px;"></i>
+        </a>
+        <button id="mobile-toggle" onclick="toggleMobileMenu()" style="background: none; border: none; cursor: pointer; padding: 0.4rem; display: none; align-items: center; border-radius: 8px;">
+          <i data-lucide="menu" style="width: 22px; height: 22px; color: #1a1a1a;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu-overlay" id="mobile-overlay" onclick="toggleMobileMenu()"></div>
+  <div class="mobile-menu" id="mobile-menu" style="background: #fff;">
+    <div class="mobile-menu-header">
+      <a href="../../index.html" class="mobile-menu-logo">DGD Group</a>
+      <button class="mobile-menu-close" onclick="toggleMobileMenu()"><i data-lucide="x" style="width:20px;height:20px;"></i></button>
+    </div>
+    <nav class="mobile-menu-nav">
+      <a href="index.html" class="mobile-menu-link"><i data-lucide="shopping-bag"></i>Boutique</a>
+      <a href="cart.html" class="mobile-menu-link"><i data-lucide="shopping-cart"></i>Panier</a>
+      <a href="checkout.html" class="mobile-menu-link"><i data-lucide="credit-card"></i>Commande</a>
+      <div class="mobile-menu-divider"></div>
+      <a href="../../index.html" class="mobile-menu-link"><i data-lucide="home"></i>DGD Group</a>
+      <a href="../login.html" class="mobile-menu-link"><i data-lucide="user"></i>Mon Compte</a>
+    </nav>
+  </div>
+
+  <div style="height: 90px;"></div>
+
+  <main class="checkout-page">
+    <div class="container" style="max-width: 1100px;">
+
+      <!-- Page title -->
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <h1 style="font-family: 'Cormorant Garamond', serif; font-size: clamp(1.75rem, 4vw, 2.5rem); color: #1a1a1a; margin-bottom: 0.5rem;">Finaliser la Commande</h1>
+        <p style="color: #888; font-size: 0.9rem;">Livraison gratuite sur toutes les commandes à Port-au-Prince</p>
+      </div>
+
+      <!-- Steps indicator -->
+      <div class="checkout-steps">
+        <div class="step done" data-step="1">
+          <div class="step-circle"><i data-lucide="check" style="width:14px;height:14px;"></i></div>
+          <span class="step-label">Panier</span>
+        </div>
+        <div class="step active" data-step="2">
+          <div class="step-circle">2</div>
+          <span class="step-label">Commande</span>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-circle">3</div>
+          <span class="step-label">Confirmation</span>
+        </div>
+      </div>
+
+      <!-- Error -->
+      <div id="checkout-error" class="checkout-error"></div>
+
+      <!-- Grid -->
+      <div class="checkout-grid">
+
+        <!-- LEFT: Form -->
+        <div class="checkout-form-col">
+
+          <!-- Contact -->
+          <div class="checkout-section">
+            <h3><i data-lucide="user"></i>Informations de Contact</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Prénom *</label>
+                <input type="text" id="first-name" class="form-input" placeholder="Jean" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nom *</label>
+                <input type="text" id="last-name" class="form-input" placeholder="Pierre" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email *</label>
+              <input type="email" id="email" class="form-input" placeholder="jean@example.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Téléphone *</label>
+              <input type="tel" id="phone" class="form-input" placeholder="+509 3xxx-xxxx" required>
+            </div>
+          </div>
+
+          <!-- Delivery -->
+          <div class="checkout-section">
+            <h3><i data-lucide="map-pin"></i>Adresse de Livraison</h3>
+            <div class="form-group">
+              <label class="form-label">Adresse *</label>
+              <input type="text" id="address" class="form-input" placeholder="Rue, numéro" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Ville *</label>
+                <input type="text" id="city" class="form-input" value="Port-au-Prince" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Zone / Quartier</label>
+                <input type="text" id="zone" class="form-input" placeholder="Pétion-Ville...">
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment -->
+          <div class="checkout-section">
+            <h3><i data-lucide="credit-card"></i>Mode de Paiement</h3>
+            <div class="payment-methods">
+              <label class="pay-opt">
+                <input type="radio" name="payment" value="moncash" checked onchange="onPaymentChange(this)">
+                <div class="pay-opt-inner">
+                  <i data-lucide="smartphone"></i>
+                  <span class="pay-opt-name">MonCash</span>
+                </div>
+              </label>
+              <label class="pay-opt">
+                <input type="radio" name="payment" value="natcash" onchange="onPaymentChange(this)">
+                <div class="pay-opt-inner">
+                  <i data-lucide="wallet"></i>
+                  <span class="pay-opt-name">NatCash</span>
+                </div>
+              </label>
+              <label class="pay-opt">
+                <input type="radio" name="payment" value="cash" onchange="onPaymentChange(this)">
+                <div class="pay-opt-inner">
+                  <i data-lucide="banknote"></i>
+                  <span class="pay-opt-name">À la livraison</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Instructions MonCash / NatCash -->
+            <div id="payment-instructions" class="payment-instructions">
+              <div class="pay-instr-title" id="instr-title">Instructions MonCash</div>
+              <div class="pay-number" id="instr-number">+509 — — — —</div>
+              <ul class="pay-instr-steps" id="instr-steps">
+                <li>Ouvrez l'application MonCash</li>
+                <li>Appuyez sur "Envoyer"</li>
+                <li>Entrez le numéro ci-dessus</li>
+                <li>Entrez le montant exact de votre commande</li>
+                <li>Prenez une capture d'écran de la confirmation</li>
+              </ul>
+            </div>
+
+            <!-- Proof upload -->
+            <div id="proof-upload-area" class="proof-upload-area" onclick="document.getElementById('proof-file').click()">
+              <i data-lucide="upload-cloud" id="proof-icon"></i>
+              <p class="proof-label" id="proof-label">
+                <strong>Cliquez pour uploader</strong> votre capture d'écran de paiement
+              </p>
+              <p style="font-size:0.75rem;color:#bbb;margin-top:0.35rem;">PNG, JPG jusqu'à 5MB</p>
+              <input type="file" id="proof-file" accept="image/*" onchange="onProofSelected(this)">
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: Summary -->
+        <div class="checkout-summary">
+          <div class="summary-card">
+            <h3>Récapitulatif</h3>
+
+            <!-- Items -->
+            <div id="checkout-items" style="margin-bottom: 0.5rem;"></div>
+
+            <!-- Totals -->
+            <div class="summary-totals">
+              <div class="summary-row">
+                <span>Sous-total</span>
+                <span id="checkout-subtotal">— HTG</span>
+              </div>
+              <div class="summary-row">
+                <span>Livraison</span>
+                <span style="color:#28A745;font-weight:600;">Gratuite</span>
+              </div>
+              <div class="summary-total">
+                <span>Total</span>
+                <span id="checkout-total">— HTG</span>
+              </div>
+            </div>
+
+            <button class="btn-place-order" id="place-order-btn" onclick="placeOrder()">
+              <i data-lucide="check-circle" style="width:18px;height:18px;"></i>
+              Confirmer la Commande
+            </button>
+
+            <div class="security-note">
+              <i data-lucide="shield-check"></i>
+              Paiement sécurisé — DGD Group
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /checkout-grid -->
+    </div><!-- /container -->
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../../assets/js/supabase-client.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/cart.js"></script>
+  <script src="../../assets/js/dgd-nav-addon.js"></script>
+  <script>
+    lucide.createIcons();
+
+    /* ── Mobile menu ── */
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu   = document.getElementById('mobile-menu');
+    const mobileOverlay = document.getElementById('mobile-overlay');
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('active');
+      mobileOverlay.classList.toggle('active');
+      document.body.classList.toggle('mobile-nav-open');
+    }
+
+    /* ── Payment config ── */
+    const PAY_CONFIG = {
+      moncash: { title: 'Instructions MonCash', number: '+509 3882-4027', steps: ['Ouvrez MonCash', 'Appuyez sur "Envoyer de l\'argent"', 'Entrez le numéro ci-dessus', 'Entrez le montant exact de votre commande', 'Prenez une capture d\'écran de la confirmation'] },
+      natcash: { title: 'Instructions NatCash',  number: '+509 3882-4027', steps: ['Ouvrez NatCash', 'Appuyez sur "Transfert"', 'Entrez le numéro ci-dessus', 'Entrez le montant exact de votre commande', 'Prenez une capture d\'écran de la confirmation'] },
+      cash:    null
+    };
+
+    function onPaymentChange(radio) {
+      const cfg = PAY_CONFIG[radio.value];
+      const instrBox   = document.getElementById('payment-instructions');
+      const proofArea  = document.getElementById('proof-upload-area');
+      if (cfg) {
+        document.getElementById('instr-title').textContent  = cfg.title;
+        document.getElementById('instr-number').textContent = cfg.number;
+        document.getElementById('instr-steps').innerHTML   = cfg.steps.map(s => `<li>${s}</li>`).join('');
+        instrBox.classList.add('visible');
+        proofArea.classList.add('visible');
+      } else {
+        instrBox.classList.remove('visible');
+        proofArea.classList.remove('visible');
+      }
+      lucide.createIcons();
+    }
+
+    /* ── Proof file selection ── */
+    let selectedProofFile = null;
+    function onProofSelected(input) {
+      if (!input.files[0]) return;
+      selectedProofFile = input.files[0];
+      const area = document.getElementById('proof-upload-area');
+      area.classList.add('has-file');
+      document.getElementById('proof-label').innerHTML = `<strong style="color:#28A745;">✓ ${selectedProofFile.name}</strong>`;
+      document.getElementById('proof-icon').setAttribute('data-lucide', 'check-circle');
+      lucide.createIcons();
+    }
+
+    /* ── Render summary ── */
+    function renderSummary() {
+      if (typeof dgdCart === 'undefined') return;
+      const items = dgdCart.getItems ? dgdCart.getItems() : (dgdCart.items || []);
+      const container = document.getElementById('checkout-items');
+      if (items.length) {
+        container.innerHTML = items.map(item => `
+          <div class="summary-item">
+            <div>
+              <div class="summary-item-name">${item.name}</div>
+              <div class="summary-item-qty">Qté: ${item.quantity}</div>
+            </div>
+            <div class="summary-item-price">${(item.price * item.quantity).toLocaleString()} HTG</div>
+          </div>`).join('');
+      } else {
+        container.innerHTML = '<p style="text-align:center;color:#bbb;padding:1rem 0;font-size:0.875rem;">Panier vide</p>';
+      }
+      const total = dgdCart.getTotal ? dgdCart.getTotal() : 0;
+      const fmt = n => n.toLocaleString() + ' HTG';
+      document.getElementById('checkout-subtotal').textContent = fmt(total);
+      document.getElementById('checkout-total').textContent    = fmt(total);
+    }
+
+    /* ── Upload proof to Supabase Storage ── */
+    async function uploadProof(userId) {
+      if (!selectedProofFile || !window.db) return null;
+      try {
+        const ext  = selectedProofFile.name.split('.').pop();
+        const path = `${userId || 'guest'}/${Date.now()}.${ext}`;
+        const { data, error } = await window.db.storage
+          .from('dgd-payment-proofs')
+          .upload(path, selectedProofFile, { upsert: false });
+        if (error) throw error;
+        const { data: urlData } = window.db.storage.from('dgd-payment-proofs').getPublicUrl(path);
+        return urlData?.publicUrl || path;
+      } catch (e) {
+        console.warn('Proof upload failed:', e);
+        return null;
+      }
+    }
+
+    /* ── Place order ── */
+    async function placeOrder() {
+      const btn       = document.getElementById('place-order-btn');
+      const errEl     = document.getElementById('checkout-error');
+      const firstName = document.getElementById('first-name')?.value.trim();
+      const lastName  = document.getElementById('last-name')?.value.trim();
+      const email     = document.getElementById('email')?.value.trim();
+      const phone     = document.getElementById('phone')?.value.trim();
+      const address   = document.getElementById('address')?.value.trim();
+      const city      = document.getElementById('city')?.value.trim();
+      const payMethod = document.querySelector('input[name="payment"]:checked')?.value || 'cash';
+
+      errEl.style.display = 'none';
+      if (!firstName || !lastName || !email || !phone || !address || !city) {
+        errEl.textContent = 'Veuillez remplir tous les champs obligatoires (*).';
+        errEl.style.display = 'block';
+        errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i data-lucide="loader-2" style="width:18px;height:18px;animation:spin 1s linear infinite;"></i> Traitement en cours…';
+      lucide.createIcons();
+
+      try {
+        const items  = typeof dgdCart !== 'undefined' ? (dgdCart.getItems ? dgdCart.getItems() : dgdCart.items) : [];
+        const total  = typeof dgdCart !== 'undefined' ? (dgdCart.getTotal ? dgdCart.getTotal() : 0) : 0;
+        const userId = window.dgdAuth?.user?.id || null;
+
+        let proofUrl = null;
+        if (payMethod !== 'cash') proofUrl = await uploadProof(userId);
+
+        if (window.db) {
+          const { error } = await window.db.from('dgd_orders').insert({
+            user_id:          userId,
+            customer_name:    `${firstName} ${lastName}`,
+            customer_email:   email,
+            customer_phone:   phone,
+            delivery_address: address,
+            delivery_city:    city,
+            items:            JSON.stringify(items),
+            subtotal:         total,
+            total:            total,
+            payment_method:   payMethod,
+            payment_proof_url: proofUrl,
+            payment_status:   proofUrl ? 'proof_submitted' : 'pending',
+            order_source:     'boutique'
+          });
+          if (error) throw error;
+        }
+
+        if (typeof dgdCart !== 'undefined') {
+          if (dgdCart.clearCart) dgdCart.clearCart(); else dgdCart.items = [];
+        }
+        localStorage.removeItem('dgd_cart');
+        showSuccess(firstName, email);
+
+      } catch (err) {
+        console.error('Order error:', err);
+        errEl.textContent = 'Erreur lors de la commande: ' + (err.message || 'Réessayez.');
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="check-circle" style="width:18px;height:18px;"></i> Confirmer la Commande';
+        lucide.createIcons();
+      }
+    }
+
+    function showSuccess(firstName, email) {
+      document.querySelector('main').innerHTML = `
+        <div style="min-height:60vh;display:flex;align-items:center;justify-content:center;padding:2rem;">
+          <div style="text-align:center;max-width:480px;">
+            <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#D4AF37,#C9A000);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;">
+              <i data-lucide="check" style="width:40px;height:40px;color:#fff;"></i>
+            </div>
+            <h2 style="font-family:'Cormorant Garamond',serif;font-size:2rem;color:#1a1a1a;margin-bottom:0.75rem;">Commande confirmée !</h2>
+            <p style="color:#666;margin-bottom:0.5rem;">Merci <strong>${firstName}</strong>, votre commande a été enregistrée avec succès.</p>
+            <p style="color:#888;font-size:0.875rem;margin-bottom:2rem;">Une confirmation vous sera envoyée à <strong>${email}</strong></p>
+            <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+              <a href="index.html" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.875rem 1.75rem;background:linear-gradient(135deg,#D4AF37,#C9A000);color:#fff;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.9rem;">
+                <i data-lucide="shopping-bag" style="width:16px;height:16px;"></i>Continuer les achats
+              </a>
+              <a href="../compte.html" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.875rem 1.75rem;background:#f5f5f5;color:#333;border-radius:50px;text-decoration:none;font-weight:500;font-size:0.9rem;">
+                <i data-lucide="user" style="width:16px;height:16px;"></i>Mon Compte
+              </a>
+            </div>
+          </div>
+        </div>`;
+      lucide.createIcons();
+    }
+
+    /* ── Init ── */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSummary();
+      onPaymentChange(document.querySelector('input[name="payment"]:checked'));
+    });
+  </script>
+</body>
+</html>

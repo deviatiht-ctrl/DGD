@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant - DGD Group</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../assets/css/variables.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/main.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/navbar.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/navbar-loader.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/restaurant.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/dgd-nav-addon.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css?v=1">
+  
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js?v=3"></script>
+</head>
+<body>
+  <!-- Glassmorphic Navbar Restaurant -->
+  <header style="position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; width: calc(100% - 48px); max-width: 900px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1.25rem; background: rgba(44, 24, 16, 0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 50px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);">
+      <!-- Logo -->
+      <a href="../../index.html" style="display: flex; align-items: center; text-decoration: none; padding: 0.2rem;">
+        <img src="../../assets/DGDLOGO.png" alt="DGD Group" style="height: 36px; width: auto; object-fit: contain; filter: brightness(1.1);">
+      </a>
+      
+      <!-- Navigation Links -->
+      <nav style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="index.html" style="color: #D4AF37; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s; background: rgba(212, 175, 55, 0.15);">Restaurant</a>
+        <a href="menu.html" style="color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s;">Menu</a>
+        <a href="reservation.html" style="color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s;">Réserver</a>
+      </nav>
+      
+      <!-- Actions -->
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="../../pages/login.html" id="auth-btn" title="Connexion" style="color: white; background: rgba(255,255,255,0.1); padding: 0.5rem; border-radius: 50%; text-decoration: none; display: flex; align-items: center; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.15);">
+          <i data-lucide="user" style="width: 18px; height: 18px;"></i>
+        </a>
+        <a href="../../pages/admin/dashboard.html" id="admin-btn" title="Admin" style="display:none; color: #D4AF37; background: rgba(212,175,55,0.15); padding: 0.5rem; border-radius: 50%; text-decoration: none; border: 1px solid rgba(212,175,55,0.3);">
+          <i data-lucide="settings" style="width: 18px; height: 18px;"></i>
+        </a>
+        <button id="mobile-toggle" style="color: white; background: none; border: none; padding: 0.5rem; cursor: pointer; display: none;">
+          <i data-lucide="menu" style="width: 22px; height: 22px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div style="height: 90px;"></div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay" id="mobile-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu" style="background: #2C1810;">
+    <div class="mobile-menu-header" style="border-color: rgba(255,255,255,0.1);">
+      <span style="color: white; font-family: var(--font-display); font-size: 1.25rem;">Restaurant</span>
+      <button class="mobile-menu-close" id="mobile-close" style="color: white;"><i data-lucide="x"></i></button>
+    </div>
+    <nav class="mobile-menu-nav">
+      <a href="index.html" class="mobile-menu-link active" style="color: white;"><i data-lucide="home" style="color: var(--clr-gold);"></i> Accueil</a>
+      <a href="menu.html" class="mobile-menu-link" style="color: rgba(255,255,255,0.8);"><i data-lucide="utensils-crossed" style="color: var(--clr-gold);"></i> Menu</a>
+      <a href="reservation.html" class="mobile-menu-link" style="color: rgba(255,255,255,0.8);"><i data-lucide="calendar" style="color: var(--clr-gold);"></i> Réserver</a>
+      <div class="mobile-menu-divider" style="background: rgba(255,255,255,0.1);"></div>
+      <a href="../../index.html" class="mobile-menu-link" style="color: rgba(255,255,255,0.8);"><i data-lucide="hexagon" style="color: var(--clr-gold);"></i> DGD Group</a>
+      <a href="../../pages/compte.html" class="mobile-menu-link" id="mobile-account" style="color: rgba(255,255,255,0.8);"><i data-lucide="user" style="color: var(--clr-gold);"></i> Mon Compte</a>
+      <a href="../../pages/login.html" class="mobile-menu-link" id="mobile-login" style="color: rgba(255,255,255,0.8);"><i data-lucide="log-in" style="color: var(--clr-gold);"></i> Connexion</a>
+    </nav>
+  </div>
+
+  <main class="restaurant-page">
+    <section class="restaurant-hero">
+      <div class="restaurant-hero-image">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&h=900&fit=crop" alt="Restaurant DGD">
+      </div>
+      <div class="restaurant-hero-overlay"></div>
+      <div class="restaurant-hero-content">
+        <h1 class="restaurant-hero-title">DGD RESTAURANT</h1>
+        <p class="restaurant-hero-tagline">Fine Dining Experience</p>
+        <div class="restaurant-hero-cta">
+          <a href="menu.html" class="hero-btn hero-btn-primary">Voir le Menu</a>
+          <a href="reservation.html" class="hero-btn hero-btn-outline">Réserver une Table</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="restaurant-info-bar container">
+      <div class="restaurant-info-item">
+        <i data-lucide="clock"></i>
+        <span class="restaurant-info-label">Ouverture</span>
+        <span class="restaurant-info-value">Mar-Dim 11h-23h</span>
+      </div>
+      <div class="restaurant-info-item">
+        <i data-lucide="map-pin"></i>
+        <span class="restaurant-info-label">Adresse</span>
+        <span class="restaurant-info-value">DELMAS 83, imp.cafeiere</span>
+      </div>
+      <div class="restaurant-info-item">
+        <i data-lucide="phone"></i>
+        <span class="restaurant-info-label">Réservations</span>
+        <span class="restaurant-info-value">+509 3882-4027</span>
+      </div>
+    </div>
+
+    <section class="section container">
+      <div class="section-header text-center">
+        <h2 class="section-title">L'Art de la Gastronomie Haïtienne</h2>
+        <p class="section-subtitle">Une expérience culinaire unique alliant tradition et modernité</p>
+      </div>
+      
+      <div class="grid grid-3" style="margin-top:var(--space-xl)">
+        <div class="text-center">
+          <i data-lucide="chef-hat" style="width:48px;height:48px;color:var(--clr-accent);margin-bottom:var(--space-md)"></i>
+          <h4>Cuisine Créole Raffinée</h4>
+          <p class="text-secondary">Nos chefs revisent les classiques haïtiens avec une touche contemporaine</p>
+        </div>
+        <div class="text-center">
+          <i data-lucide="wine" style="width:48px;height:48px;color:var(--clr-accent);margin-bottom:var(--space-md)"></i>
+          <h4>Carte des Vins</h4>
+          <p class="text-secondary">Une sélection internationale soigneusement choisie</p>
+        </div>
+        <div class="text-center">
+          <i data-lucide="music" style="width:48px;height:48px;color:var(--clr-accent);margin-bottom:var(--space-md)"></i>
+          <h4>Ambiance Live</h4>
+          <p class="text-secondary">Musique jazz et kompa en fin de semaine</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../../assets/js/supabase-client.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/dgd-nav-addon.js"></script>
+  <script>
+    lucide.createIcons();
+    
+    // Mobile menu
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileOverlay = document.getElementById('mobile-overlay');
+    const mobileClose = document.getElementById('mobile-close');
+    
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('active');
+      mobileOverlay.classList.toggle('active');
+      document.body.classList.toggle('mobile-nav-open');
+    }
+    
+    mobileToggle?.addEventListener('click', toggleMobileMenu);
+    mobileClose?.addEventListener('click', toggleMobileMenu);
+    mobileOverlay?.addEventListener('click', toggleMobileMenu);
+    
+    if (window.innerWidth <= 1024) mobileToggle.style.display = 'block';
+    window.addEventListener('resize', () => {
+      mobileToggle.style.display = window.innerWidth <= 1024 ? 'block' : 'none';
+    });
+    
+    document.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); });
+  </script>
+</body>
+</html>

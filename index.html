@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DGD Group - Deep Global Development</title>
+  <meta name="description" content="DGD Group - Complexe d'affaires haïtien avec 7 services: Boutique, SPA, Restaurant, Studio d'enregistrement, Cosmétiques, Événementiel, Studio Photo/Video">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/variables.css?v=2">
+  <link rel="stylesheet" href="assets/css/main.css?v=2">
+  <link rel="stylesheet" href="assets/css/navbar.css?v=2">
+  <link rel="stylesheet" href="assets/css/navbar-loader.css?v=2">
+  <link rel="stylesheet" href="assets/css/mobile-nav.css?v=2">
+  <link rel="stylesheet" href="assets/css/hub.css?v=2">
+  <link rel="stylesheet" href="assets/css/dgd-nav-addon.css">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=1">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js?v=2"></script>
+</head>
+<body>
+  <!-- Glassmorphic Navbar - Telegram Style -->
+  <header style="position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; width: calc(100% - 48px); max-width: 900px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1.25rem; background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 50px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);">
+      <!-- Logo -->
+      <a href="index.html" style="display: flex; align-items: center; text-decoration: none; padding: 0.2rem;">
+        <img src="assets/DGDLOGO.png" alt="DGD Group" style="height: 38px; width: auto; object-fit: contain;">
+      </a>
+      
+      <!-- Navigation Links -->
+      <nav style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="#services" style="color: #1a1a1a; text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s; background: transparent;">Services</a>
+        <a href="pages/compte.html" style="color: #1a1a1a; text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s; background: transparent;">Mon Compte</a>
+      </nav>
+      
+      <!-- Actions -->
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="pages/login.html" id="auth-btn" title="Connexion" style="color: #1a1a1a; background: rgba(255,255,255,0.9); padding: 0.5rem 1rem; border-radius: 25px; text-decoration: none; display: flex; align-items: center; gap: 0.4rem; font-weight: 500; font-size: 0.85rem; border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: all 0.2s;">
+          <i data-lucide="user" style="width: 16px; height: 16px;"></i>
+          <span>Connexion</span>
+        </a>
+        <a href="pages/admin/dashboard.html" id="admin-btn" title="Admin" style="display:none; color: #D4AF37; background: rgba(212,175,55,0.15); padding: 0.5rem; border-radius: 25px; text-decoration: none; border: 1px solid rgba(212,175,55,0.3);">
+          <i data-lucide="settings" style="width: 16px; height: 16px;"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+  <div style="height: 90px;"></div>
+
+  <!-- Main Content -->
+  <main class="hub-page">
+    <!-- Hero -->
+    <section class="hub-hero">
+      <div class="hub-logo">
+        <img src="assets/DGDLOGO.png" alt="DGD Group" style="height: 90px; width: auto; object-fit: contain; display: block; margin: 0 auto;">
+      </div>
+      <p class="hub-tagline">Deep Global Development</p>
+      <p class="hub-subtitle">Un complexe d'affaires haïtien offrant 7 services d'excellence sous un même toit. Mode, bien-être, gastronomie, production et événementiel.</p>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="hub-services container">
+      <div class="services-grid">
+        <!-- Boutique -->
+        <a href="pages/boutique/index.html" class="service-card">
+          <div class="service-card-image">
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&h=750&fit=crop" alt="Boutique Mode">
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <i data-lucide="shopping-bag" class="service-card-icon"></i>
+            <h3 class="service-card-title">BOUTIQUE</h3>
+            <p class="service-card-desc">Mode & Style - Vêtements et accessoires premium</p>
+            <span class="service-card-btn">Découvrir <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <!-- Spa -->
+        <a href="pages/spa/index.html" class="service-card">
+          <div class="service-card-image">
+            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&h=750&fit=crop" alt="Spa & Beauté">
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <i data-lucide="sparkles" class="service-card-icon"></i>
+            <h3 class="service-card-title">SPA & BEAUTÉ</h3>
+            <p class="service-card-desc">Bien-être & Soins - Votre oasis de relaxation</p>
+            <span class="service-card-btn">Découvrir <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <!-- Restaurant -->
+        <a href="pages/restaurant/index.html" class="service-card">
+          <div class="service-card-image">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=750&fit=crop" alt="Restaurant">
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <i data-lucide="utensils-crossed" class="service-card-icon"></i>
+            <h3 class="service-card-title">RESTAURANT</h3>
+            <p class="service-card-desc">Fine Dining - Une expérience culinaire unique</p>
+            <span class="service-card-btn">Découvrir <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <!-- Studio Enregistrement -->
+        <a href="pages/studio-enregistrement/index.html" class="service-card">
+          <div class="service-card-image">
+            <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=600&h=750&fit=crop" alt="Studio d'Enregistrement">
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <i data-lucide="mic" class="service-card-icon"></i>
+            <h3 class="service-card-title">STUDIO D'ENREGISTREMENT</h3>
+            <p class="service-card-desc">Production Musicale - Enregistrez votre son</p>
+            <span class="service-card-btn">Découvrir <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <!-- Cosmétiques -->
+        <a href="pages/cosmetiques/index.html" class="service-card">
+          <div class="service-card-image">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=750&fit=crop" alt="Cosmétiques">
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <i data-lucide="flower-2" class="service-card-icon"></i>
+            <h3 class="service-card-title">COSMÉTIQUES</h3>
+            <p class="service-card-desc">Beauté Naturelle - Soins premium</p>
+            <span class="service-card-btn">Découvrir <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <!-- Evenementiel -->
+        <a href="pages/evenementiel/index.html" class="service-card">
+          <div class="service-card-image">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&h=750&fit=crop" alt="Événementiel">
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <i data-lucide="party-popper" class="service-card-icon"></i>
+            <h3 class="service-card-title">ÉVÉNEMENTIEL</h3>
+            <p class="service-card-desc">Vos Événements, Notre Passion</p>
+            <span class="service-card-btn">Découvrir <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+
+        <!-- Studio Photo -->
+        <a href="pages/studio-photo/index.html" class="service-card">
+          <div class="service-card-image">
+            <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=600&h=750&fit=crop" alt="Studio Photo/Video">
+          </div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <i data-lucide="camera" class="service-card-icon"></i>
+            <h3 class="service-card-title">STUDIO PHOTO/VIDEO</h3>
+            <p class="service-card-desc">Capturez vos Moments - Production créative</p>
+            <span class="service-card-btn">Découvrir <i data-lucide="arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="hub-about">
+      <div class="container">
+        <div class="hub-about-content">
+          <div class="hub-about-text">
+            <h2>Deep Global Development</h2>
+            <p>DGD Group est un complexe d'affaires haïtien unique en son genre, regroupant 7 services d'excellence sous un même toit. Notre mission est d'offrir des expériences premium dans la mode, le bien-être, la gastronomie et la production créative.</p>
+            <p>Fondé avec une vision de modernité et d'élégance, DGD Group s'engage à promouvoir le talent haïtien et à offrir des standards internationaux à ses clients.</p>
+          </div>
+          <div class="hub-stats">
+            <div class="hub-stat">
+              <div class="hub-stat-value">7</div>
+              <div class="hub-stat-label">Services</div>
+            </div>
+            <div class="hub-stat">
+              <div class="hub-stat-value">1000+</div>
+              <div class="hub-stat-label">Clients Satisfaits</div>
+            </div>
+            <div class="hub-stat">
+              <div class="hub-stat-value">5+</div>
+              <div class="hub-stat-label">Années d'Expérience</div>
+            </div>
+            <div class="hub-stat">
+              <div class="hub-stat-value">50+</div>
+              <div class="hub-stat-label">Collaborateurs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="hub-contact container">
+      <h2>Contactez-Nous</h2>
+      <div class="hub-contact-info">
+        <div class="hub-contact-item">
+          <i data-lucide="map-pin"></i>
+          <span>DELMAS 83, imp.cafeiere, Haïti</span>
+        </div>
+        <div class="hub-contact-item">
+          <i data-lucide="phone"></i>
+          <span>+509 3882-4027</span>
+        </div>
+        <div class="hub-contact-item">
+          <i data-lucide="mail"></i>
+          <span>contact@dgdgroup.com</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Navigation -->
+  <nav class="mobile-nav mobile-nav-hub">
+    <div class="mobile-nav-inner">
+      <a href="pages/boutique/index.html" class="mobile-nav-item">
+        <i data-lucide="shopping-bag"></i>
+        <span>Boutique</span>
+      </a>
+      <a href="pages/spa/index.html" class="mobile-nav-item">
+        <i data-lucide="sparkles"></i>
+        <span>Spa</span>
+      </a>
+      <a href="pages/restaurant/index.html" class="mobile-nav-item">
+        <i data-lucide="utensils-crossed"></i>
+        <span>Resto</span>
+      </a>
+      <a href="pages/studio-enregistrement/index.html" class="mobile-nav-item">
+        <i data-lucide="mic"></i>
+        <span>Studio</span>
+      </a>
+      <a href="pages/compte.html" class="mobile-nav-item">
+        <i data-lucide="user"></i>
+        <span>Compte</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/dgd-nav-addon.js"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Auth UI
+    function updateAuthUI() {
+      const authBtn = document.getElementById('auth-btn');
+      const adminBtn = document.getElementById('admin-btn');
+      if (dgdAuth.isAuthenticated()) {
+        if (authBtn) {
+          authBtn.innerHTML = '<i data-lucide="log-out" style="width: 16px; height: 16px;"></i><span style="font-size: 0.85rem;">Déconnexion</span>';
+          authBtn.title = 'Déconnexion';
+          authBtn.style.background = 'rgba(220,53,69,0.15)';
+          authBtn.style.borderColor = 'rgba(220,53,69,0.3)';
+          authBtn.style.color = '#dc3545';
+          authBtn.onclick = () => dgdAuth.signOut().then(() => location.reload());
+        }
+        if (dgdAuth.isAdmin && adminBtn) adminBtn.style.display = 'flex';
+      }
+      lucide.createIcons();
+    }
+    document.addEventListener('DOMContentLoaded', () => setTimeout(updateAuthUI, 100));
+  </script>
+</body>
+</html>

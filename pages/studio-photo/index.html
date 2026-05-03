@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Photo/Video - DGD Group</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/navbar.css">
+  <link rel="stylesheet" href="../../assets/css/navbar-loader.css">
+  <link rel="stylesheet" href="../../assets/css/studio-photo.css">
+  <link rel="stylesheet" href="../../assets/css/dgd-nav-addon.css">
+  <link rel="stylesheet" href="../../assets/css/responsive.css?v=1">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Glassmorphic Navbar Studio Photo -->
+  <header style="position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; width: calc(100% - 48px); max-width: 1000px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1.25rem; background: rgba(26, 26, 46, 0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 107, 107, 0.3); border-radius: 50px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.2);">
+      <!-- Logo -->
+      <a href="../../index.html" style="display: flex; align-items: center; text-decoration: none; padding: 0.2rem;">
+        <img src="../../assets/DGDLOGO.png" alt="DGD Group" style="height: 36px; width: auto; object-fit: contain; filter: brightness(1.1);">
+      </a>
+      
+      <!-- Navigation Links -->
+      <nav style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="index.html" style="color: #FF6B6B; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s; background: rgba(255, 107, 107, 0.15);">Studio Photo</a>
+        <a href="reservation.html" style="color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s;">Réserver</a>
+      </nav>
+      
+      <!-- Actions -->
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="../../pages/login.html" id="auth-btn" title="Connexion" style="color: white; background: rgba(255,255,255,0.1); padding: 0.5rem; border-radius: 50%; text-decoration: none; display: flex; align-items: center; transition: all 0.2s; border: 1px solid rgba(255,107,107,0.3);">
+          <i data-lucide="user" style="width: 18px; height: 18px;"></i>
+        </a>
+        <a href="../../pages/admin/dashboard.html" id="admin-btn" title="Admin" style="display:none; color: #FF6B6B; background: rgba(255,107,107,0.15); padding: 0.5rem; border-radius: 50%; text-decoration: none; border: 1px solid rgba(255,107,107,0.3);">
+          <i data-lucide="settings" style="width: 18px; height: 18px;"></i>
+        </a>
+        <button id="mobile-toggle" style="color: #FF6B6B; background: none; border: none; padding: 0.5rem; cursor: pointer; display: none;">
+          <i data-lucide="menu" style="width: 22px; height: 22px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div style="height: 90px;"></div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay" id="mobile-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu" style="background: #1a1a2e;">
+    <div class="mobile-menu-header" style="border-color: rgba(255, 107, 107, 0.3);">
+      <span style="color: white; font-family: var(--font-display); font-size: 1.25rem;">Studio Photo</span>
+      <button class="mobile-menu-close" id="mobile-close" style="color: white;"><i data-lucide="x"></i></button>
+    </div>
+    <nav class="mobile-menu-nav">
+      <a href="index.html" class="mobile-menu-link active" style="color: white;"><i data-lucide="camera" style="color: #FF6B6B;"></i> Studio</a>
+      <a href="reservation.html" class="mobile-menu-link" style="color: rgba(255,255,255,0.8);"><i data-lucide="calendar" style="color: #FF6B6B;"></i> Réserver</a>
+      <div class="mobile-menu-divider" style="background: rgba(255, 107, 107, 0.3);"></div>
+      <a href="../../index.html" class="mobile-menu-link" style="color: rgba(255,255,255,0.8);"><i data-lucide="hexagon" style="color: #FF6B6B;"></i> DGD Group</a>
+      <a href="../../pages/compte.html" class="mobile-menu-link" id="mobile-account" style="color: rgba(255,255,255,0.8);"><i data-lucide="user" style="color: #FF6B6B;"></i> Mon Compte</a>
+      <a href="../../pages/login.html" class="mobile-menu-link" id="mobile-login" style="color: rgba(255,255,255,0.8);"><i data-lucide="log-in" style="color: #FF6B6B;"></i> Connexion</a>
+    </nav>
+  </div>
+
+  <main class="photo-page">
+    <section class="photo-hero">
+      <div class="photo-hero-overlay"></div>
+      <div class="photo-hero-content">
+        <h1 class="photo-hero-title">DGD PHOTO & VIDEO</h1>
+        <p class="photo-hero-subtitle">Capturez vos Moments Précieux</p>
+        <a href="reservation.html" class="hero-btn-primary">Réserver une Session</a>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="section-title">Nos Prestations</h2>
+      </div>
+
+      <div class="photo-services">
+        <div class="photo-service">
+          <h4>Portrait Pro</h4>
+          <p class="photo-service-price">2,500 HTG</p>
+          <p>Photos corporate et portraits</p>
+        </div>
+        <div class="photo-service">
+          <h4>Séance Studio</h4>
+          <p class="photo-service-price">4,000 HTG</p>
+          <p>1h de shooting studio professionnel</p>
+        </div>
+        <div class="photo-service">
+          <h4>Vidéo Promotionnelle</h4>
+          <p class="photo-service-price">15,000 HTG</p>
+          <p>Production vidéo complète</p>
+        </div>
+      </div>
+
+      <div class="section-header text-center" style="margin-top:var(--space-3xl)">
+        <h2 class="section-title">Portfolio</h2>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-item">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop" alt="Portrait">
+        </div>
+        <div class="portfolio-item">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=400&fit=crop" alt="Mariage">
+        </div>
+        <div class="portfolio-item">
+          <img src="https://images.unsplash.com/photo-1493863641943-9b68992a8db7?w=400&h=400&fit=crop" alt="Pro">
+        </div>
+        <div class="portfolio-item">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400&h=400&fit=crop" alt="Event">
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../../assets/js/supabase-client.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/dgd-nav-addon.js"></script>
+  <script>
+    lucide.createIcons();
+    
+    // Mobile menu
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileOverlay = document.getElementById('mobile-overlay');
+    const mobileClose = document.getElementById('mobile-close');
+    
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('active');
+      mobileOverlay.classList.toggle('active');
+      document.body.classList.toggle('mobile-nav-open');
+    }
+    
+    mobileToggle?.addEventListener('click', toggleMobileMenu);
+    mobileClose?.addEventListener('click', toggleMobileMenu);
+    mobileOverlay?.addEventListener('click', toggleMobileMenu);
+    
+    if (window.innerWidth <= 1024) mobileToggle.style.display = 'block';
+    window.addEventListener('resize', () => {
+      mobileToggle.style.display = window.innerWidth <= 1024 ? 'block' : 'none';
+    });
+    
+    document.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); });
+  </script>
+</body>
+</html>

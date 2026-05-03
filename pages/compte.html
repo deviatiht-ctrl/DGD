@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Compte - DGD Group</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../assets/css/variables.css">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css">
+  <link rel="stylesheet" href="../assets/css/navbar-loader.css">
+  <link rel="stylesheet" href="../assets/css/mobile-nav.css">
+  <link rel="stylesheet" href="../assets/css/auth.css">
+  <link rel="stylesheet" href="../assets/css/dgd-nav-addon.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css?v=1">
+  
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+  <!-- Glassmorphic Navbar Account -->
+  <header style="position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; width: calc(100% - 48px); max-width: 1000px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1.25rem; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 50px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);">
+      <!-- Logo -->
+      <a href="../index.html" style="display: flex; align-items: center; text-decoration: none; padding: 0.2rem;">
+        <img src="../assets/DGDLOGO.png" alt="DGD Group" style="height: 36px; width: auto; object-fit: contain;">
+      </a>
+      
+      <!-- Navigation Links -->
+      <nav style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="../index.html" style="color: #666; text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s;">Hub</a>
+        <a href="compte.html" style="color: #1a1a1a; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s; background: rgba(212,175,55,0.1);">Mon Compte</a>
+      </nav>
+      
+      <!-- Actions -->
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="login.html" id="auth-btn" title="Connexion" style="color: #1a1a1a; background: rgba(0,0,0,0.03); padding: 0.5rem; border-radius: 50%; text-decoration: none; display: flex; align-items: center; transition: all 0.2s; border: 1px solid rgba(0,0,0,0.05);">
+          <i data-lucide="user" style="width: 18px; height: 18px;"></i>
+        </a>
+        <a href="admin/dashboard.html" id="admin-btn" title="Admin" style="display:none; color: #D4AF37; background: rgba(212,175,55,0.1); padding: 0.5rem; border-radius: 50%; text-decoration: none; border: 1px solid rgba(212,175,55,0.2);">
+          <i data-lucide="settings" style="width: 18px; height: 18px;"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+  <div style="height: 90px;"></div>
+
+  <main class="account-page">
+    <div class="account-header">
+      <div class="container">
+        <div class="account-header-content">
+          <div class="account-avatar" id="user-avatar">JD</div>
+          <div class="account-info">
+            <h1 id="user-name">Jean Dupont</h1>
+            <p id="user-email">jean.dupont@email.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="container">
+      <div class="account-grid">
+        <aside class="account-sidebar">
+          <a href="#profile" class="account-nav-link active" onclick="showSection('profile')"><i data-lucide="user"></i> Profil</a>
+          <a href="#orders" class="account-nav-link" onclick="showSection('orders')"><i data-lucide="shopping-bag"></i> Commandes</a>
+          <a href="#reservations" class="account-nav-link" onclick="showSection('reservations')"><i data-lucide="calendar"></i> Réservations</a>
+          <a href="#settings" class="account-nav-link" onclick="showSection('settings')"><i data-lucide="settings"></i> Paramètres</a>
+          <a href="#" class="account-nav-link" onclick="logout()"><i data-lucide="log-out"></i> Déconnexion</a>
+        </aside>
+        
+        <div class="account-content">
+          <section class="account-section active" id="profile-section">
+            <h2 class="account-section-title">Mon Profil</h2>
+            <form id="profile-form" class="auth-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Prénom</label>
+                  <input type="text" name="firstName" id="profile-name" class="form-input" value="" placeholder="Votre prénom">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nom</label>
+                  <input type="text" name="lastName" class="form-input" value="" placeholder="Votre nom">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" id="profile-email" class="form-input" value="" readonly>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Téléphone</label>
+                <input type="tel" name="phone" class="form-input" value="" placeholder="+509 xxxx xxxx">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Adresse</label>
+                <textarea name="address" class="form-textarea" placeholder="Votre adresse, Haïti"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Sauvegarder les modifications</button>
+            </form>
+          </section>
+          
+          <section class="account-section" id="orders-section">
+            <h2 class="account-section-title">Mes Commandes</h2>
+            <div id="orders-list" class="orders-list">
+              <p style="opacity:0.6;font-size:0.9rem">Chargement…</p>
+            </div>
+          </section>
+          
+          <section class="account-section" id="reservations-section">
+            <h2 class="account-section-title">Mes Réservations</h2>
+            <div id="reservations-list">
+              <p style="opacity:0.6;font-size:0.9rem">Chargement…</p>
+            </div>
+          </section>
+          
+          <section class="account-section" id="settings-section">
+            <h2 class="account-section-title">Paramètres</h2>
+            <div class="auth-form">
+              <h3>Changer le mot de passe</h3>
+              <div class="form-group">
+                <label class="form-label">Mot de passe actuel</label>
+                <input type="password" class="form-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nouveau mot de passe</label>
+                <input type="password" class="form-input">
+              </div>
+              <button class="btn btn-primary">Mettre à jour</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../assets/js/supabase-client.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/dgd-nav-addon.js"></script>
+  <script>
+    lucide.createIcons();
+
+    /* ── Async auth guard ── */
+    window.addEventListener('dgdAuthReady', function() {
+      if (!dgdAuth.isAuthenticated()) {
+        window.location.href = 'login.html?redirect=' + encodeURIComponent(window.location.pathname);
+        return;
+      }
+      populateProfile();
+      loadOrders();
+      loadReservations();
+    });
+
+    function showSection(section) {
+      document.querySelectorAll('.account-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.account-nav-link').forEach(l => l.classList.remove('active'));
+      document.getElementById(section + '-section').classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    function logout() {
+      dgdAuth.signOut().then(() => { window.location.href = '../index.html'; });
+    }
+
+    /* ── Populate profile section ── */
+    function populateProfile() {
+      const user = dgdAuth.user;
+      if (!user) return;
+      const nameEl = document.getElementById('profile-name');
+      const emailEl = document.getElementById('profile-email');
+      if (nameEl) nameEl.value = user.user_metadata?.full_name || user.email.split('@')[0];
+      if (emailEl) emailEl.value = user.email;
+    }
+
+    /* ── Load real orders from Supabase ── */
+    async function loadOrders() {
+      const container = document.getElementById('orders-list');
+      if (!container || !window.db || !dgdAuth.user) return;
+      try {
+        const { data, error } = await window.db
+          .from('dgd_orders')
+          .select('*')
+          .eq('customer_email', dgdAuth.user.email)
+          .order('created_at', { ascending: false })
+          .limit(10);
+        if (error) throw error;
+        if (!data || data.length === 0) {
+          container.innerHTML = '<p style="opacity:0.6;font-size:0.9rem">Aucune commande pour le moment.</p>';
+          return;
+        }
+        container.innerHTML = data.map(o => {
+          const items = o.items ? (typeof o.items === 'string' ? JSON.parse(o.items) : o.items) : [];
+          const date = new Date(o.created_at).toLocaleDateString('fr-HT', { day:'2-digit', month:'short', year:'numeric' });
+          return `<div style="border:1px solid rgba(0,0,0,0.07);border-radius:12px;padding:1rem;margin-bottom:0.75rem">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+              <span style="font-weight:600;font-size:0.9rem">${o.order_number || '#' + o.id.slice(0,8).toUpperCase()}</span>
+              <span style="font-size:0.8rem;opacity:0.5">${date}</span>
+            </div>
+            <p style="font-size:0.85rem;opacity:0.7;margin-bottom:0.4rem">${items.length} article(s) — ${o.total} HTG</p>
+            <span style="display:inline-block;padding:0.2rem 0.65rem;border-radius:20px;font-size:0.75rem;font-weight:600;background:rgba(212,175,55,0.15);color:#B8960C">${o.status || 'en attente'}</span>
+          </div>`;
+        }).join('');
+      } catch (err) {
+        console.error('Orders load error:', err);
+        container.innerHTML = '<p style="color:var(--clr-error);font-size:0.85rem">Erreur de chargement des commandes.</p>';
+      }
+    }
+
+    /* ── Load reservations from Supabase ── */
+    async function loadReservations() {
+      const container = document.getElementById('reservations-list');
+      if (!container || !window.db || !dgdAuth.user) return;
+      try {
+        const userId = dgdAuth.user.id;
+        const [spa, resto, studio] = await Promise.all([
+          window.db.from('dgd_spa_reservations').select('*,dgd_spa_services(name)').eq('user_id', userId).order('created_at', { ascending: false }).limit(5),
+          window.db.from('dgd_restaurant_reservations').select('*').eq('user_id', userId).order('created_at', { ascending: false }).limit(5),
+          window.db.from('dgd_studio_reservations').select('*,dgd_studio_packages(name)').eq('user_id', userId).order('created_at', { ascending: false }).limit(5),
+        ]);
+        const all = [
+          ...(spa.data || []).map(r => ({ ...r, type: 'SPA', label: r.dgd_spa_services?.name || 'Soin SPA' })),
+          ...(resto.data || []).map(r => ({ ...r, type: 'Restaurant', label: `${r.party_size} pers. — ${r.reservation_date}` })),
+          ...(studio.data || []).map(r => ({ ...r, type: 'Studio', label: r.dgd_studio_packages?.name || 'Session Studio' })),
+        ].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        if (all.length === 0) {
+          container.innerHTML = '<p style="opacity:0.6;font-size:0.9rem">Aucune réservation pour le moment.</p>';
+          return;
+        }
+        container.innerHTML = all.map(r => {
+          const date = new Date(r.created_at).toLocaleDateString('fr-HT', { day:'2-digit', month:'short', year:'numeric' });
+          return `<div style="border:1px solid rgba(0,0,0,0.07);border-radius:12px;padding:1rem;margin-bottom:0.75rem">
+            <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem">
+              <span style="font-weight:600;font-size:0.9rem">${r.type}</span>
+              <span style="font-size:0.8rem;opacity:0.5">${date}</span>
+            </div>
+            <p style="font-size:0.85rem;opacity:0.7">${r.label}</p>
+            <span style="display:inline-block;padding:0.2rem 0.65rem;border-radius:20px;font-size:0.75rem;font-weight:600;background:rgba(212,175,55,0.15);color:#B8960C">${r.status || 'en attente'}</span>
+          </div>`;
+        }).join('');
+      } catch (err) {
+        console.error('Reservations load error:', err);
+        container.innerHTML = '<p style="color:var(--clr-error);font-size:0.85rem">Erreur de chargement des réservations.</p>';
+      }
+    }
+  </script>
+</body>
+</html>

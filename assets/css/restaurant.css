@@ -1,0 +1,404 @@
+/* DGD Group - Restaurant Styles */
+/* Fine dining with burgundy and gold accents */
+
+.restaurant-page {
+  padding-top: 0;
+  padding-bottom: var(--space-3xl);
+}
+
+/* Hero */
+.restaurant-hero {
+  position: relative;
+  height: 80vh;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: var(--space-2xl);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.restaurant-hero-image {
+  position: absolute;
+  inset: 0;
+}
+
+.restaurant-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.restaurant-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(139, 37, 0, 0.5) 100%);
+}
+
+.restaurant-hero-content {
+  position: relative;
+  text-align: center;
+  color: white;
+  z-index: 1;
+  max-width: 800px;
+  padding: var(--space-lg);
+}
+
+.restaurant-hero-title {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: var(--fw-heading-bold);
+  margin-bottom: var(--space-sm);
+  color: white;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.restaurant-hero-tagline {
+  font-size: 1.25rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-xl);
+  opacity: 0.9;
+}
+
+.restaurant-hero-cta {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+}
+
+.hero-btn {
+  padding: 1rem 2rem;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: var(--fw-body-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.hero-btn-primary {
+  background: var(--clr-gold);
+  color: var(--clr-black);
+  border: none;
+}
+
+.hero-btn-primary:hover {
+  background: #e5b800;
+  transform: translateY(-2px);
+}
+
+.hero-btn-outline {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.hero-btn-outline:hover {
+  background: white;
+  color: var(--clr-black);
+}
+
+/* Info Bar */
+.restaurant-info-bar {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3xl);
+  padding: var(--space-xl) 0;
+  margin-bottom: var(--space-2xl);
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.restaurant-info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.restaurant-info-item svg {
+  width: 24px;
+  height: 24px;
+  color: var(--clr-accent);
+}
+
+.restaurant-info-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--clr-text-secondary);
+}
+
+.restaurant-info-value {
+  font-weight: var(--fw-body-medium);
+}
+
+@media (max-width: 768px) {
+  .restaurant-info-bar {
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+}
+
+/* Menu Page */
+.menu-page {
+  padding-top: calc(var(--nav-height) + var(--space-lg));
+}
+
+/* Menu Categories Sticky Tabs */
+.menu-categories {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-md));
+  background: var(--clr-bg);
+  z-index: var(--z-sticky);
+  padding: var(--space-md) 0;
+  margin-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.menu-tabs {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  padding-bottom: var(--space-xs);
+  scrollbar-width: none;
+}
+
+.menu-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.menu-tab {
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  color: var(--clr-text);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.menu-tab:hover,
+.menu-tab.active {
+  background: var(--clr-accent);
+  border-color: var(--clr-accent);
+  color: white;
+}
+
+/* Menu Grid */
+.menu-section {
+  margin-bottom: var(--space-3xl);
+}
+
+.menu-section-title {
+  font-size: 2rem;
+  margin-bottom: var(--space-xl);
+  text-align: center;
+  position: relative;
+}
+
+.menu-section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: var(--clr-gold);
+  margin: var(--space-md) auto 0;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xl);
+}
+
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Menu Item */
+.menu-item {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  transition: background var(--transition-fast);
+}
+
+.menu-item:hover {
+  background: rgba(139, 37, 0, 0.03);
+}
+
+.menu-item-image {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.menu-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-item-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-xs);
+}
+
+.menu-item-name {
+  font-size: 1.15rem;
+  font-weight: var(--fw-body-medium);
+}
+
+.menu-item-price {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: var(--fw-heading-bold);
+  color: var(--clr-accent);
+  white-space: nowrap;
+}
+
+.menu-item-badges {
+  display: flex;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.menu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-sm);
+}
+
+.menu-badge.vegetarian {
+  background: #d4edda;
+  color: #155724;
+}
+
+.menu-badge.vegan {
+  background: #cce5ff;
+  color: #004085;
+}
+
+.menu-badge.special {
+  background: var(--clr-gold);
+  color: var(--clr-black);
+}
+
+.menu-badge svg {
+  width: 12px;
+  height: 12px;
+}
+
+.menu-item-description {
+  font-size: 0.9rem;
+  color: var(--clr-text-secondary);
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* Reservation Form */
+.restaurant-page {
+  padding-top: 0;
+  padding-bottom: var(--space-3xl);
+}
+
+.reservation-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.reservation-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.reservation-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-sm);
+}
+
+.reservation-form {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-md);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  margin-bottom: var(--space-md);
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-size: 0.875rem;
+  font-weight: var(--fw-body-medium);
+}
+
+.form-select,
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  transition: border-color var(--transition-fast);
+}
+
+.form-select:focus,
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--clr-accent);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.reservation-submit {
+  width: 100%;
+  margin-top: var(--space-lg);
+}

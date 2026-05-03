@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réservations Spa - Admin DGD</title>
+  <link rel="stylesheet" href="../../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="stylesheet" href="../../../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="admin-mode">
+<div class="admin-page">
+  <main class="admin-main">
+    <div id="mobile-bar"></div>
+    <div class="admin-page-header">
+      <h1 class="admin-page-title">Spa — Réservations</h1>
+      <select id="filter-status" class="admin-form-select" style="width:160px;" onchange="loadData()">
+        <option value="">Tous</option>
+        <option value="pending">En attente</option>
+        <option value="confirmed">Confirmé</option>
+        <option value="completed">Terminé</option>
+        <option value="cancelled">Annulé</option>
+      </select>
+    </div>
+    <div class="admin-table-container">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Code</th><th>Client</th><th>Date</th><th>Heure</th><th>Paiement</th><th>Statut</th><th class="col-actions">Actions</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="admin-modal-overlay" id="modal">
+  <div class="admin-modal">
+    <div class="admin-modal-header">
+      <h3 class="admin-modal-title">Détail Réservation</h3>
+      <button class="admin-modal-close" onclick="adminCloseModal('modal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="admin-modal-body" id="detail-body"></div>
+    <div class="admin-modal-footer">
+      <button class="admin-btn admin-btn-outline" onclick="adminCloseModal('modal')">Fermer</button>
+      <select id="new-status" class="admin-form-select" style="width:160px;">
+        <option value="pending">En attente</option>
+        <option value="confirmed">Confirmé</option>
+        <option value="completed">Terminé</option>
+        <option value="cancelled">Annulé</option>
+      </select>
+      <button class="admin-btn" onclick="updateStatus()"><i data-lucide="check"></i> Mettre à jour</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../../../assets/js/supabase-client.js"></script>
+<script src="../../../assets/js/auth.js"></script>
+<script src="../../../assets/js/admin/admin-layout.js"></script>
+<script>
+  lucide.createIcons();
+  document.getElementById('mobile-bar').innerHTML = adminMobileHeader('Réservations Spa');
+  window.onAdminReady = loadData;
+  initAdminPage();
+  let currentId = null;
+
+  async function loadData() {
+    const tbody = document.getElementById('tbody');
+    const f = document.getElementById('filter-status').value;
+    tbody.innerHTML = '<tr><td colspan="7" class="admin-loading">Chargement…</td></tr>';
+    let q = window.db.from('dgd_spa_reservations').select('*').order('created_at', { ascending: false });
+    if (f) q = q.eq('status', f);
+    const { data, error } = await q;
+    if (error || !data?.length) {
+      tbody.innerHTML = '<tr><td colspan="7"><div class="admin-empty"><i data-lucide="sparkles"></i><p>Aucune réservation</p></div></td></tr>';
+      lucide.createIcons(); return;
+    }
+    tbody.innerHTML = data.map(r => `<tr>
+      <td style="color:var(--clr-gold);font-family:monospace;font-size:0.8rem;">${r.booking_code||'—'}</td>
+      <td style="color:#fff;">${r.client_name||'—'}</td>
+      <td>${fmtDate(r.preferred_date)}</td>
+      <td>${r.preferred_time||'—'}</td>
+      <td>${r.payment_method||'—'}</td>
+      <td>${statusBadge(r.status)}</td>
+      <td class="col-actions"><div class="admin-table-actions">
+        <button class="admin-table-btn" onclick='viewItem(${JSON.stringify(r)})' title="Voir"><i data-lucide="eye"></i></button>
+      </div></td>
+    </tr>`).join('');
+    lucide.createIcons();
+  }
+
+  function viewItem(r) {
+    currentId = r.id;
+    document.getElementById('detail-body').innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div><div class="admin-form-label">Code</div><p style="color:var(--clr-gold);font-family:monospace;">${r.booking_code||'—'}</p></div>
+        <div><div class="admin-form-label">Client</div><p style="color:#fff;">${r.client_name||'—'}</p></div>
+        <div><div class="admin-form-label">Email</div><p style="color:#ccc;">${r.client_email||'—'}</p></div>
+        <div><div class="admin-form-label">Téléphone</div><p style="color:#ccc;">${r.client_phone||'—'}</p></div>
+        <div><div class="admin-form-label">Date</div><p style="color:#ccc;">${fmtDate(r.preferred_date)}</p></div>
+        <div><div class="admin-form-label">Heure</div><p style="color:#ccc;">${r.preferred_time||'—'}</p></div>
+        <div><div class="admin-form-label">Paiement</div><p style="color:#ccc;">${r.payment_method||'—'}</p></div>
+        <div><div class="admin-form-label">Statut paiement</div>${statusBadge(r.payment_status)}</div>
+      </div>
+      ${r.notes ? `<div style="margin-top:1rem;"><div class="admin-form-label">Notes</div><p style="color:#ccc;">${r.notes}</p></div>` : ''}
+      ${r.payment_proof_url ? `<div style="margin-top:0.75rem;"><a class="proof-link" href="${r.payment_proof_url}" target="_blank">Voir preuve de paiement →</a></div>` : ''}
+    `;
+    document.getElementById('new-status').value = r.status || 'pending';
+    adminOpenModal('modal'); lucide.createIcons();
+  }
+
+  async function updateStatus() {
+    if (!currentId) return;
+    const status = document.getElementById('new-status').value;
+    const { error } = await window.db.from('dgd_spa_reservations').update({ status }).eq('id', currentId);
+    if (error) { alert('Erreur: ' + error.message); return; }
+    adminCloseModal('modal'); loadData();
+  }
+</script>
+</body></html>

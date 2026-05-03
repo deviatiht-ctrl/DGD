@@ -1,0 +1,257 @@
+/* ============================================================
+ * DGD Group — Global Responsive Stylesheet
+ * Targets: iPhone SE (320px) → 17 Pro Max (430px) → Android
+ *          → iPad (768-1024px) → MacBook (1280px) → 4K (2560px+)
+ * ============================================================ */
+
+/* ─── NAVBAR — Hide links, show toggle on mobile ────────────── */
+@media (max-width: 768px) {
+  header > div > nav { display: none !important; }
+  #mobile-toggle       { display: flex !important; }
+
+  header[style*="position: fixed"] {
+    width: calc(100% - 20px) !important;
+    top: 8px !important;
+  }
+
+  header img[alt="DGD Group"] { height: 28px !important; }
+}
+
+/* ─── SPACER — shrink on mobile ───────────────────────────── */
+@media (max-width: 768px) {
+  div[style*="height: 90px"] { height: 64px !important; }
+}
+
+/* ─── CONTAINER ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+}
+
+/* ─── SECTION PADDING ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .section { padding: var(--space-xl) 0 !important; }
+}
+@media (max-width: 480px) {
+  .section { padding: var(--space-lg) 0 !important; }
+}
+
+/* ─── GRIDS — collapse on small screens ──────────────────── */
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr !important; }
+  /* Allow compact 2-col for small items (products) */
+  .grid-2-sm { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
+/* ─── HUB SERVICES GRID ───────────────────────────────────── */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ─── HUB STATS ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hub-stats {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: var(--space-md) !important;
+  }
+}
+@media (max-width: 480px) {
+  .hub-hero { padding: var(--space-xl) var(--space-sm) !important; }
+  .hub-stat-value { font-size: 2rem !important; }
+}
+
+/* ─── HERO SECTIONS ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  .restaurant-hero,
+  .studio-enr-hero,
+  [class$="-hero"][style*="height"] {
+    height: 55vh !important;
+    min-height: 320px !important;
+  }
+
+  [class$="-hero-cta"] {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: var(--space-sm) !important;
+  }
+
+  .hero-btn,
+  .hero-btn-primary,
+  .hero-btn-outline,
+  .hero-btn-accent,
+  .hero-btn-outline-light {
+    width: 100% !important;
+    max-width: 260px !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+
+/* ─── PACKAGE CARDS — inline 2-col grid ──────────────────── */
+@media (max-width: 768px) {
+  .packages-grid,
+  div[style*="grid-template-columns: repeat(2, 1fr)"],
+  div[style*="grid-template-columns: repeat(4, 1fr)"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ─── BOUTIQUE GRID ───────────────────────────────────────── */
+@media (max-width: 480px) {
+  .boutique-grid,
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: var(--space-sm) !important;
+  }
+}
+
+/* ─── RESTAURANT INFO BAR ─────────────────────────────────── */
+@media (max-width: 768px) {
+  .restaurant-info-bar {
+    flex-direction: column !important;
+    gap: var(--space-md) !important;
+  }
+}
+
+/* ─── CHECKOUT GRID ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  .checkout-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .checkout-summary { order: -1; }
+}
+
+/* ─── EVENT SERVICES ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .event-services-grid { grid-template-columns: 1fr !important; }
+  div[style*="grid-template-columns: repeat(3, 1fr)"] {
+    grid-template-columns: 1fr !important;
+  }
+  /* Evenementiel stats */
+  div[style*="grid-template-columns: repeat(4, 1fr)"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* ─── SPA SERVICES ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .spa-services-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ─── TOAST — avoid bottom nav overlap ───────────────────── */
+@media (max-width: 1024px) {
+  .toast-container { bottom: calc(80px + var(--space-sm)) !important; }
+}
+
+/* ─── MOBILE MENU DRAWER — fix right-side drawer on mobile only ── */
+/* Only override on screens where mobile menu is actually used */
+@media (max-width: 1024px) {
+  /* Override mobile-nav.css which incorrectly defines .mobile-menu as a full dark overlay */
+  .mobile-menu {
+    position: fixed !important;
+    top: 0 !important;
+    right: -100% !important;
+    left: auto !important;
+    width: min(85vw, 320px) !important;
+    max-width: 320px !important;
+    height: 100vh !important;
+    z-index: 999 !important;
+    transition: right 0.3s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  .mobile-menu.active {
+    right: 0 !important;
+  }
+
+  .mobile-menu-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 0.3s, visibility 0.3s !important;
+    z-index: 998 !important;
+    pointer-events: none !important;
+  }
+
+  .mobile-menu-overlay.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* ─── MOBILE NAV — bottom bar ─────────────────────────────── */
+.mobile-nav {
+  display: none;
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 900 !important;
+  background: rgba(255, 255, 255, 0.97) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+  padding-bottom: env(safe-area-inset-bottom) !important;
+}
+
+@media (max-width: 1024px) {
+  .mobile-nav { display: block !important; }
+  body.has-bottom-nav { padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important; }
+}
+
+/* ─── SAFE AREA — iPhone notch / Dynamic Island ─────────────── */
+@supports (padding: env(safe-area-inset-bottom)) {
+  header[style*="position: fixed"] {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* ─── TYPOGRAPHY — clamp scaling on all viewports ─────────── */
+@media (max-width: 480px) {
+  h1 { font-size: clamp(1.75rem, 8vw, 2.5rem) !important; }
+  h2 { font-size: clamp(1.5rem, 6vw, 2rem) !important; }
+  h3 { font-size: clamp(1.25rem, 5vw, 1.75rem) !important; }
+  .section-title { font-size: clamp(1.5rem, 6vw, 2rem) !important; }
+}
+
+/* ─── LARGE SCREENS — scale up ───────────────────────────── */
+@media (min-width: 1536px) { html { font-size: 17px; } }
+@media (min-width: 1920px) { html { font-size: 18px; } }
+@media (min-width: 2560px) {
+  html { font-size: 20px; }
+  .container { max-width: 1800px !important; }
+  header[style*="max-width: 1000px"] { max-width: 1300px !important; }
+}
+
+/* ─── FORM ROW — stack on mobile ──────────────────────────── */
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr !important; }
+  .reservation-form { padding: var(--space-md) !important; }
+}
+
+/* ─── CARDS — tighten padding on mobile ───────────────────── */
+@media (max-width: 480px) {
+  .card-body { padding: var(--space-sm) !important; }
+  .package-card { padding: var(--space-md) !important; }
+}
+
+/* ─── BUTTONS — full width on small screens ──────────────── */
+@media (max-width: 380px) {
+  .btn-lg { padding: 0.875rem 1.5rem !important; }
+}
+
+/* ─── AUTH / LOGIN PAGE ───────────────────────────────────── */
+@media (max-width: 480px) {
+  .auth-card { border-radius: 16px !important; margin: 0 var(--space-sm) !important; }
+  .auth-card-body { padding: var(--space-md) !important; }
+}

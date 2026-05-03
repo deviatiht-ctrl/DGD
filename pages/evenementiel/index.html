@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Événementiel - DGD Group</title>
+  <meta name="description" content="DGD Événementiel - Organisation de mariages, événements corporate, fêtes privées et concerts en Haïti">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../../assets/css/variables.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/main.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/navbar-loader.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/evenementiel.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/dgd-nav-addon.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/responsive.css?v=1">
+  
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js?v=3"></script>
+</head>
+<body class="evenementiel-page">
+  <!-- Glassmorphic Navbar Événementiel -->
+  <header style="position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; width: calc(100% - 48px); max-width: 1000px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 1.25rem; background: rgba(26, 26, 46, 0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 50px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.2);">
+      <!-- Logo -->
+      <a href="../../index.html" style="display: flex; align-items: center; text-decoration: none; padding: 0.2rem;">
+        <img src="../../assets/DGDLOGO.png" alt="DGD Group" style="height: 36px; width: auto; object-fit: contain; filter: brightness(1.1);">
+      </a>
+      
+      <!-- Navigation Links -->
+      <nav style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="index.html" style="color: #D4AF37; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s; background: rgba(212, 175, 55, 0.15);">Accueil</a>
+        <a href="#services" style="color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s;">Services</a>
+        <a href="#realisations" style="color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s;">Réalisations</a>
+        <a href="devis.html" style="color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1rem; border-radius: 25px; transition: all 0.2s;">Devis</a>
+      </nav>
+      
+      <!-- Actions -->
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <a href="../../pages/boutique/cart.html" title="Panier" style="color: white; position: relative; padding: 0.5rem; border-radius: 50%; transition: all 0.2s; text-decoration: none;">
+          <i data-lucide="shopping-cart" style="width: 20px; height: 20px;"></i>
+          <span id="cart-count" style="position: absolute; top: -2px; right: -2px; background: #D4AF37; color: white; font-size: 0.65rem; padding: 2px 5px; border-radius: 10px; font-weight: 600;">0</span>
+        </a>
+        <a href="../../pages/login.html" id="auth-btn" title="Connexion" style="color: white; background: rgba(255,255,255,0.1); padding: 0.5rem; border-radius: 50%; text-decoration: none; display: flex; align-items: center; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.15);">
+          <i data-lucide="user" style="width: 18px; height: 18px;"></i>
+        </a>
+        <a href="../../pages/admin/dashboard.html" id="admin-btn" title="Admin" style="display:none; color: #D4AF37; background: rgba(212,175,55,0.15); padding: 0.5rem; border-radius: 50%; text-decoration: none; border: 1px solid rgba(212,175,55,0.3);">
+          <i data-lucide="settings" style="width: 18px; height: 18px;"></i>
+        </a>
+        <button id="mobile-toggle" style="color: white; background: none; border: none; padding: 0.5rem; cursor: pointer;">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay" id="mobile-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu" style="background: #1A1A2E;">
+    <div class="mobile-menu-header" style="border-color: rgba(255,255,255,0.1);">
+      <span style="color: white; font-family: var(--font-display); font-size: 1.25rem;">Événementiel</span>
+      <button class="mobile-menu-close" id="mobile-close" style="color: white;">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <nav class="mobile-menu-nav">
+      <a href="index.html" class="mobile-menu-link active" style="color: white;">
+        <i data-lucide="home" style="color: var(--clr-gold);"></i> Accueil
+      </a>
+      <a href="#services" class="mobile-menu-link" style="color: rgba(255,255,255,0.8);">
+        <i data-lucide="sparkles" style="color: var(--clr-gold);"></i> Services
+      </a>
+      <a href="devis.html" class="mobile-menu-link" style="color: rgba(255,255,255,0.8);">
+        <i data-lucide="file-text" style="color: var(--clr-gold);"></i> Demander un Devis
+      </a>
+      <div class="mobile-menu-divider" style="background: rgba(255,255,255,0.1);"></div>
+      <a href="../../index.html" class="mobile-menu-link" style="color: rgba(255,255,255,0.8);">
+        <i data-lucide="hexagon" style="color: var(--clr-gold);"></i> DGD Group
+      </a>
+      <a href="../../pages/compte.html" class="mobile-menu-link" id="mobile-account" style="color: rgba(255,255,255,0.8);">
+        <i data-lucide="user" style="color: var(--clr-gold);"></i> Mon Compte
+      </a>
+      <a href="../../pages/login.html" class="mobile-menu-link" id="mobile-login" style="color: rgba(255,255,255,0.8);">
+        <i data-lucide="log-in" style="color: var(--clr-gold);"></i> Connexion
+      </a>
+    </nav>
+  </div>
+
+  <!-- Spacer for fixed navbar -->
+  <div style="height: 90px;"></div>
+
+  <main>
+    <!-- Hero -->
+    <section class="evenementiel-hero">
+      <div class="evenementiel-hero-image">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1920&h=1080&fit=crop" alt="Événement DGD">
+      </div>
+      <div class="evenementiel-hero-overlay"></div>
+      <div class="evenementiel-hero-content">
+        <span class="hero-badge" style="background: var(--clr-gold); color: #1A1A2E; padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.875rem; font-weight: 500; margin-bottom: 1rem; display: inline-block;">DGD Événementiel</span>
+        <h1 class="evenementiel-hero-title">Vos Événements, <span>Notre Passion</span></h1>
+        <p class="evenementiel-hero-subtitle">Des moments inoubliables, orchestrés avec excellence et créativité</p>
+        <div class="evenementiel-hero-cta">
+          <a href="devis.html" class="btn" style="background: var(--clr-gold); color: #1A1A2E; padding: 1rem 2rem; font-weight: 500;">
+            <i data-lucide="file-text" style="width: 18px; height: 18px; margin-right: 0.5rem;"></i>
+            Demander un Devis
+          </a>
+          <a href="#services" class="btn btn-outline" style="border-color: white; color: white; padding: 1rem 2rem;">
+            Découvrir
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section" style="background: #fff; margin: 0; padding: var(--space-2xl) 0; border-bottom: 1px solid #f0f0f0;">
+      <div class="container">
+        <div class="hub-stats" style="grid-template-columns: repeat(4, 1fr);">
+          <div class="hub-stat">
+            <div class="hub-stat-value" style="color: #D4AF37;">150+</div>
+            <div class="hub-stat-label" style="color: #666;">Événements Réussis</div>
+          </div>
+          <div class="hub-stat">
+            <div class="hub-stat-value" style="color: #D4AF37;">50+</div>
+            <div class="hub-stat-label" style="color: #666;">Mariages</div>
+          </div>
+          <div class="hub-stat">
+            <div class="hub-stat-value" style="color: #D4AF37;">5</div>
+            <div class="hub-stat-label" style="color: #666;">Années d'Expérience</div>
+          </div>
+          <div class="hub-stat">
+            <div class="hub-stat-value" style="color: #D4AF37;">100%</div>
+            <div class="hub-stat-label" style="color: #666;">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header text-center">
+          <span style="color: var(--clr-gold); font-size: 0.875rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em;">Nos Expertises</span>
+          <h2 class="section-title">Services d'Événementiel</h2>
+          <p class="section-subtitle">De la conception à la réalisation, nous créons des expériences uniques</p>
+        </div>
+
+        <div class="grid grid-2" style="gap: var(--space-xl);">
+          <div class="event-service-card" style="background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform 0.3s, box-shadow 0.3s;">
+            <div style="height: 200px; overflow: hidden;">
+              <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&h=400&fit=crop" alt="Mariage" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="padding: var(--space-lg);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: var(--space-sm);">
+                <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #1A1A2E, #16213E); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+                  <i data-lucide="heart" style="color: var(--clr-gold);"></i>
+                </div>
+                <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin: 0;">Mariages</h3>
+              </div>
+              <p style="color: var(--clr-text-secondary); margin-bottom: var(--space-md);">Célébrez votre amour en grand style. De la cérémonie à la réception, nous orchestrons chaque détail pour un jour inoubliable.</p>
+              <a href="devis.html?type=mariage" class="btn btn-sm" style="background: transparent; border: 1px solid #1A1A2E; color: #1A1A2E;">En savoir plus →</a>
+            </div>
+          </div>
+
+          <div class="event-service-card" style="background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform 0.3s, box-shadow 0.3s;">
+            <div style="height: 200px; overflow: hidden;">
+              <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=400&fit=crop" alt="Corporate" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="padding: var(--space-lg);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: var(--space-sm);">
+                <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #1A1A2E, #16213E); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+                  <i data-lucide="briefcase" style="color: var(--clr-gold);"></i>
+                </div>
+                <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin: 0;">Événements Corporate</h3>
+              </div>
+              <p style="color: var(--clr-text-secondary); margin-bottom: var(--space-md);">Conférences, séminaires, lancements de produits et soirées d'entreprise. Professionalisme et excellence garantis.</p>
+              <a href="devis.html?type=corporate" class="btn btn-sm" style="background: transparent; border: 1px solid #1A1A2E; color: #1A1A2E;">En savoir plus →</a>
+            </div>
+          </div>
+
+          <div class="event-service-card" style="background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform 0.3s, box-shadow 0.3s;">
+            <div style="height: 200px; overflow: hidden;">
+              <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&h=400&fit=crop" alt="Fête" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="padding: var(--space-lg);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: var(--space-sm);">
+                <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #1A1A2E, #16213E); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+                  <i data-lucide="party-popper" style="color: var(--clr-gold);"></i>
+                </div>
+                <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin: 0;">Fêtes Privées</h3>
+              </div>
+              <p style="color: var(--clr-text-secondary); margin-bottom: var(--space-md);">Anniversaires, soirées thématiques, fêtes de fin d'année. Ambiance sur mesure pour des moments mémorables.</p>
+              <a href="devis.html?type=prive" class="btn btn-sm" style="background: transparent; border: 1px solid #1A1A2E; color: #1A1A2E;">En savoir plus →</a>
+            </div>
+          </div>
+
+          <div class="event-service-card" style="background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform 0.3s, box-shadow 0.3s;">
+            <div style="height: 200px; overflow: hidden;">
+              <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800&h=400&fit=crop" alt="Concert" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div style="padding: var(--space-lg);">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: var(--space-sm);">
+                <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #1A1A2E, #16213E); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">
+                  <i data-lucide="mic-2" style="color: var(--clr-gold);"></i>
+                </div>
+                <h3 style="font-family: var(--font-display); font-size: 1.5rem; margin: 0;">Concerts & Spectacles</h3>
+              </div>
+              <p style="color: var(--clr-text-secondary); margin-bottom: var(--space-md);">Production de spectacles live, concerts, événements culturels. Son, lumière et scénographie professionnels.</p>
+              <a href="devis.html?type=concert" class="btn btn-sm" style="background: transparent; border: 1px solid #1A1A2E; color: #1A1A2E;">En savoir plus →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="background: linear-gradient(135deg, #fdf8ec 0%, #fffdf5 100%); padding: var(--space-3xl) 0; border-top: 1px solid rgba(212,175,55,0.2); border-bottom: 1px solid rgba(212,175,55,0.2);">
+      <div class="container text-center">
+        <h2 style="font-family: var(--font-display); font-size: 2.5rem; color: #1a1a2e; margin-bottom: var(--space-md);">Prêt à Créer Votre Événement?</h2>
+        <p style="color: #555; font-size: 1.125rem; margin-bottom: var(--space-xl);">Contactez-nous pour un devis personnalisé et gratuit</p>
+        <a href="devis.html" class="btn" style="background: #D4AF37; color: #1A1A2E; padding: 1rem 2.5rem; font-size: 1.125rem; font-weight: 600; border-radius: 50px; box-shadow: 0 4px 20px rgba(212,175,55,0.3);">
+          <i data-lucide="file-text" style="width: 20px; height: 20px; margin-right: 0.5rem;"></i>
+          Demander un Devis Gratuit
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer style="background: #f8f8f8; padding: var(--space-2xl) 0; border-top: 1px solid #e8e8e8;">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md);">
+        <a href="../../index.html" style="display: flex; align-items: center;">
+          <img src="../../assets/DGDLOGO.png" alt="DGD Group" style="height: 32px; width: auto; object-fit: contain;">
+        </a>
+        <div style="display: flex; gap: var(--space-lg);">
+          <a href="../../index.html" style="color: #555; text-decoration: none; font-size: 0.9rem;">DGD Group</a>
+          <a href="devis.html" style="color: #555; text-decoration: none; font-size: 0.9rem;">Devis</a>
+          <a href="../../pages/compte.html" style="color: #555; text-decoration: none; font-size: 0.9rem;">Mon Compte</a>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid #e0e0e0; color: #999; font-size: 0.875rem;">
+        © 2025 DGD Group. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../../assets/js/supabase-client.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/dgd-nav-addon.js"></script>
+  <script src="../../assets/js/cart.js"></script>
+  <script>
+    lucide.createIcons();
+
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileOverlay = document.getElementById('mobile-overlay');
+    const mobileClose = document.getElementById('mobile-close');
+
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('active');
+      mobileOverlay.classList.toggle('active');
+      document.body.classList.toggle('mobile-nav-open');
+    }
+
+    mobileToggle?.addEventListener('click', toggleMobileMenu);
+    mobileClose?.addEventListener('click', toggleMobileMenu);
+    mobileOverlay?.addEventListener('click', toggleMobileMenu);
+
+    document.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); });
+  </script>
+</body>
+</html>

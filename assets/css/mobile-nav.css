@@ -1,0 +1,173 @@
+/* DGD Group - Mobile Bottom Navigation */
+/* Android-style bottom bar for mobile */
+
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-fixed);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--clr-border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+body.admin-mode .mobile-nav {
+  background: rgba(15, 15, 15, 0.95);
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.mobile-nav-inner {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0.75rem 0;
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0.5rem 0.75rem;
+  color: var(--clr-text-secondary);
+  text-decoration: none;
+  font-size: 0.65rem;
+  font-weight: var(--fw-body-medium);
+  transition: color var(--transition-fast);
+  border-radius: var(--radius-md);
+}
+
+.mobile-nav-item:hover,
+.mobile-nav-item.active {
+  color: var(--clr-accent);
+}
+
+.mobile-nav-item svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.5;
+}
+
+/* Show on mobile */
+@media (max-width: 1024px) {
+  .mobile-nav {
+    display: block;
+  }
+  
+  /* Add padding to body for mobile nav */
+  body {
+    padding-bottom: 80px;
+  }
+}
+
+/* Mobile menu overlay */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.mobile-menu.active {
+  display: block;
+  opacity: 1;
+}
+
+.mobile-menu-panel {
+  position: absolute;
+  top: calc(var(--nav-mobile-height) + var(--space-md) * 2);
+  left: var(--space-md);
+  right: var(--space-md);
+  background: var(--clr-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-lg);
+  transform: translateY(-20px);
+  opacity: 0;
+  transition: all var(--transition-base);
+}
+
+.mobile-menu.active .mobile-menu-panel {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.mobile-menu-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+
+.mobile-menu-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.mobile-menu-close svg {
+  width: 24px;
+  height: 24px;
+}
+
+.mobile-menu-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.mobile-menu-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  font-size: 1.1rem;
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+.mobile-menu-link:hover {
+  background: var(--clr-accent-light);
+}
+
+.mobile-menu-link svg {
+  width: 24px;
+  height: 24px;
+  color: var(--clr-accent);
+}
+
+/* Hub-specific mobile nav (5 main services) */
+.mobile-nav-hub .mobile-nav-item:nth-child(6),
+.mobile-nav-hub .mobile-nav-item:nth-child(7) {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-nav-hub .mobile-nav-inner {
+    justify-content: space-between;
+    padding: 0.5rem var(--space-sm);
+  }
+  
+  .mobile-nav-hub .mobile-nav-item {
+    padding: 0.5rem;
+  }
+  
+  .mobile-nav-hub .mobile-nav-item span {
+    font-size: 0.6rem;
+  }
+}

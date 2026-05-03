@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commandes - Admin DGD</title>
+  <link rel="stylesheet" href="../../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="stylesheet" href="../../../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="admin-mode">
+<div class="admin-page">
+  <main class="admin-main">
+    <div id="mobile-bar"></div>
+    <div class="admin-page-header">
+      <h1 class="admin-page-title">Commandes Boutique</h1>
+      <select id="filter-status" class="admin-form-select" style="width:160px;" onchange="loadOrders()">
+        <option value="">Tous</option>
+        <option value="pending">En attente</option>
+        <option value="confirmed">Confirmé</option>
+        <option value="shipped">Expédié</option>
+        <option value="delivered">Livré</option>
+        <option value="cancelled">Annulé</option>
+      </select>
+    </div>
+    <div class="admin-table-container">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Client</th><th>Email</th><th>Total</th><th>Paiement</th><th>Statut</th><th>Date</th><th class="col-actions">Actions</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Detail modal -->
+<div class="admin-modal-overlay" id="detail-modal">
+  <div class="admin-modal">
+    <div class="admin-modal-header">
+      <h3 class="admin-modal-title">Détail Commande</h3>
+      <button class="admin-modal-close" onclick="adminCloseModal('detail-modal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="admin-modal-body" id="detail-body"></div>
+    <div class="admin-modal-footer">
+      <button class="admin-btn admin-btn-outline" onclick="adminCloseModal('detail-modal')">Fermer</button>
+      <select id="new-status" class="admin-form-select" style="width:160px;">
+        <option value="pending">En attente</option>
+        <option value="confirmed">Confirmé</option>
+        <option value="shipped">Expédié</option>
+        <option value="delivered">Livré</option>
+        <option value="cancelled">Annulé</option>
+      </select>
+      <button class="admin-btn" onclick="updateStatus()"><i data-lucide="check"></i> Mettre à jour</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../../../assets/js/supabase-client.js"></script>
+<script src="../../../assets/js/auth.js"></script>
+<script src="../../../assets/js/admin/admin-layout.js"></script>
+<script>
+  lucide.createIcons();
+  document.getElementById('mobile-bar').innerHTML = adminMobileHeader('Commandes');
+  window.onAdminReady = loadOrders;
+  initAdminPage();
+  let currentOrderId = null;
+
+  async function loadOrders() {
+    const tbody = document.getElementById('tbody');
+    const filterStatus = document.getElementById('filter-status').value;
+    tbody.innerHTML = '<tr><td colspan="7" class="admin-loading">Chargement…</td></tr>';
+    let q = window.db.from('dgd_orders').select('*').order('created_at', { ascending: false });
+    if (filterStatus) q = q.eq('status', filterStatus);
+    const { data, error } = await q;
+    if (error || !data?.length) {
+      tbody.innerHTML = '<tr><td colspan="7"><div class="admin-empty"><i data-lucide="inbox"></i><p>Aucune commande</p></div></td></tr>';
+      lucide.createIcons(); return;
+    }
+    tbody.innerHTML = data.map(o => `<tr>
+      <td style="color:#fff;">${o.customer_name || '—'}</td>
+      <td style="color:#888;font-size:0.8rem;">${o.customer_email || '—'}</td>
+      <td>${(o.total||0).toLocaleString()} HTG</td>
+      <td>${o.payment_method || '—'}${o.payment_proof_url ? ' <a class="proof-link" href="'+o.payment_proof_url+'" target="_blank">Preuve</a>' : ''}</td>
+      <td>${statusBadge(o.status)}</td>
+      <td style="color:#888;font-size:0.8rem;">${fmtDate(o.created_at)}</td>
+      <td class="col-actions"><div class="admin-table-actions">
+        <button class="admin-table-btn" onclick='viewOrder(${JSON.stringify(o)})' title="Voir"><i data-lucide="eye"></i></button>
+      </div></td>
+    </tr>`).join('');
+    lucide.createIcons();
+  }
+
+  function viewOrder(o) {
+    currentOrderId = o.id;
+    let items = [];
+    try { items = JSON.parse(o.items || '[]'); } catch(e) {}
+    const itemsHTML = items.length
+      ? items.map(i => `<div style="display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid #2a2a2a;font-size:0.875rem;">
+          <span style="color:#ccc;">${i.name} × ${i.quantity}</span>
+          <span style="color:#fff;">${(i.price*(i.quantity||1)).toLocaleString()} HTG</span>
+        </div>`).join('')
+      : '<p style="color:#888;">—</p>';
+    document.getElementById('detail-body').innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+        <div><div class="admin-form-label">Client</div><p style="color:#fff;">${o.customer_name}</p></div>
+        <div><div class="admin-form-label">Email</div><p style="color:#ccc;">${o.customer_email || '—'}</p></div>
+        <div><div class="admin-form-label">Téléphone</div><p style="color:#ccc;">${o.customer_phone || '—'}</p></div>
+        <div><div class="admin-form-label">Adresse</div><p style="color:#ccc;">${o.delivery_address || '—'}, ${o.delivery_city || ''}</p></div>
+        <div><div class="admin-form-label">Paiement</div><p style="color:#ccc;">${o.payment_method || '—'}</p></div>
+        <div><div class="admin-form-label">Statut Paiement</div>${statusBadge(o.payment_status)}</div>
+      </div>
+      <div class="admin-form-label" style="margin-bottom:0.5rem;">Articles</div>
+      ${itemsHTML}
+      <div style="display:flex;justify-content:space-between;margin-top:0.75rem;padding-top:0.5rem;border-top:1px solid #333;">
+        <span style="color:#888;">Total</span>
+        <span style="color:var(--clr-gold);font-weight:600;font-size:1.1rem;">${(o.total||0).toLocaleString()} HTG</span>
+      </div>
+      ${o.payment_proof_url ? `<div style="margin-top:0.75rem;"><a class="proof-link" href="${o.payment_proof_url}" target="_blank">Voir preuve de paiement →</a></div>` : ''}
+    `;
+    document.getElementById('new-status').value = o.status || 'pending';
+    adminOpenModal('detail-modal'); lucide.createIcons();
+  }
+
+  async function updateStatus() {
+    if (!currentOrderId) return;
+    const status = document.getElementById('new-status').value;
+    const { error } = await window.db.from('dgd_orders').update({ status }).eq('id', currentOrderId);
+    if (error) { alert('Erreur: ' + error.message); return; }
+    adminCloseModal('detail-modal'); loadOrders();
+  }
+</script>
+</body></html>

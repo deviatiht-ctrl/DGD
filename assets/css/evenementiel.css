@@ -1,0 +1,410 @@
+/* DGD Group - Evenementiel (Event Planning) Styles */
+/* Navy and gold elegant aesthetic */
+
+.evenementiel-page {
+  padding-top: 0;
+  padding-bottom: var(--space-3xl);
+}
+
+/* Hero */
+.evenementiel-hero {
+  position: relative;
+  height: 70vh;
+  min-height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: var(--space-2xl);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.evenementiel-hero-image {
+  position: absolute;
+  inset: 0;
+}
+
+.evenementiel-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.evenementiel-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(27, 77, 114, 0.85) 0%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.evenementiel-hero-content {
+  position: relative;
+  text-align: center;
+  color: white;
+  z-index: 1;
+  max-width: 800px;
+  padding: var(--space-lg);
+}
+
+.evenementiel-hero-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: var(--fw-heading-bold);
+  margin-bottom: var(--space-md);
+  color: white;
+}
+
+.evenementiel-hero-title span {
+  color: var(--clr-gold);
+}
+
+.evenementiel-hero-subtitle {
+  font-size: 1.25rem;
+  opacity: 0.9;
+  margin-bottom: var(--space-xl);
+}
+
+.evenementiel-hero-cta {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+}
+
+/* Event Types */
+.evenementiel-types {
+  padding: var(--space-2xl) 0;
+}
+
+.event-types-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: var(--space-xl);
+}
+
+.event-types-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-lg);
+}
+
+@media (max-width: 1024px) {
+  .event-types-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .event-types-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.event-type-card {
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+  background: white;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.event-type-card:hover {
+  border-color: var(--clr-accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.event-type-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--space-md);
+  color: var(--clr-accent);
+}
+
+.event-type-name {
+  font-size: 1rem;
+  font-weight: var(--fw-body-medium);
+  margin-bottom: var(--space-xs);
+}
+
+.event-type-desc {
+  font-size: 0.8rem;
+  color: var(--clr-text-secondary);
+}
+
+/* Services Grid */
+.evenementiel-services {
+  padding: var(--space-3xl) 0;
+  background: linear-gradient(180deg, var(--clr-accent-light) 0%, white 100%);
+}
+
+.services-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.services-header h2 {
+  font-size: 2rem;
+  margin-bottom: var(--space-sm);
+}
+
+.services-header p {
+  color: var(--clr-text-secondary);
+}
+
+.evenementiel-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+@media (max-width: 900px) {
+  .evenementiel-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .evenementiel-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.event-service-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.event-service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.event-service-image {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+
+.event-service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.event-service-card:hover .event-service-image img {
+  transform: scale(1.05);
+}
+
+.event-service-content {
+  padding: var(--space-lg);
+}
+
+.event-service-title {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.event-service-title svg {
+  width: 24px;
+  height: 24px;
+  color: var(--clr-gold);
+}
+
+.event-service-desc {
+  font-size: 0.95rem;
+  color: var(--clr-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-md);
+}
+
+.event-service-price {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: var(--fw-heading-bold);
+  color: var(--clr-accent);
+}
+
+/* Quote Form Page */
+.devis-page {
+  padding-top: calc(var(--nav-height) + var(--space-lg));
+  padding-bottom: var(--space-3xl);
+}
+
+.devis-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.devis-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.devis-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-sm);
+}
+
+.devis-header p {
+  color: var(--clr-text-secondary);
+}
+
+.devis-form {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  box-shadow: var(--shadow-md);
+}
+
+.devis-form-section {
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.devis-form-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.devis-section-title {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.devis-section-title svg {
+  width: 24px;
+  height: 24px;
+  color: var(--clr-gold);
+}
+
+.devis-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+@media (max-width: 600px) {
+  .devis-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.devis-form-group {
+  margin-bottom: var(--space-md);
+}
+
+.devis-form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.devis-label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-size: 0.875rem;
+  font-weight: var(--fw-body-medium);
+}
+
+.devis-input,
+.devis-select,
+.devis-textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  transition: border-color var(--transition-fast);
+}
+
+.devis-input:focus,
+.devis-select:focus,
+.devis-textarea:focus {
+  outline: none;
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px var(--clr-accent-light);
+}
+
+.devis-textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+/* Services Checkboxes */
+.services-checkboxes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+}
+
+@media (max-width: 600px) {
+  .services-checkboxes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.service-checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.service-checkbox:hover {
+  border-color: var(--clr-accent);
+  background: var(--clr-accent-light);
+}
+
+.service-checkbox input {
+  width: auto;
+  margin: 0;
+}
+
+.service-checkbox-label {
+  margin: 0;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Budget Radio */
+.budget-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.budget-option {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.budget-option:hover,
+.budget-option.selected {
+  background: var(--clr-accent);
+  border-color: var(--clr-accent);
+  color: white;
+}
+
+.devis-submit {
+  width: 100%;
+  margin-top: var(--space-lg);
+  padding: 1rem;
+  font-size: 1rem;
+}

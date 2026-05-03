@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paramètres - Admin DGD</title>
+  <link rel="stylesheet" href="../../assets/css/variables.css">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="admin-mode">
+<div class="admin-page">
+  <main class="admin-main">
+    <div id="mobile-bar"></div>
+    <div class="admin-page-header">
+      <h1 class="admin-page-title">Paramètres</h1>
+    </div>
+
+    <!-- Admin emails -->
+    <div class="admin-panel" style="margin-bottom:var(--space-lg);">
+      <div class="admin-panel-header">
+        <h3 class="admin-panel-title"><i data-lucide="shield"></i> Administrateurs</h3>
+        <button class="admin-btn" onclick="adminOpenModal('add-admin-modal')" style="padding:0.4rem 0.9rem;font-size:0.8rem;">
+          <i data-lucide="plus"></i> Ajouter
+        </button>
+      </div>
+      <div class="admin-panel-body">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Email</th><th>Services</th><th>Ajouté le</th><th class="col-actions">Actions</th></tr></thead>
+            <tbody id="admins-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- MonCash / NatCash numbers -->
+    <div class="admin-panel">
+      <div class="admin-panel-header">
+        <h3 class="admin-panel-title"><i data-lucide="smartphone"></i> Numéros de Paiement</h3>
+      </div>
+      <div class="admin-panel-body" style="padding:var(--space-lg);">
+        <div class="admin-form">
+          <div class="admin-form-row">
+            <div class="admin-form-group">
+              <label class="admin-form-label">MonCash</label>
+              <input type="tel" id="moncash-num" class="admin-form-input" value="+509 3882-4027" readonly style="cursor:default;">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label">NatCash</label>
+              <input type="tel" id="natcash-num" class="admin-form-input" value="+509 3882-4027" readonly style="cursor:default;">
+            </div>
+          </div>
+          <p style="color:#555;font-size:0.8rem;">Pour modifier ces numéros, éditez directement le code source de checkout.html et des pages de réservation.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Current admin info -->
+    <div class="admin-panel" style="margin-top:var(--space-lg);">
+      <div class="admin-panel-header">
+        <h3 class="admin-panel-title"><i data-lucide="user"></i> Mon Compte Admin</h3>
+      </div>
+      <div class="admin-panel-body" style="padding:var(--space-lg);">
+        <p style="color:#ccc;">Email: <span id="my-email" style="color:var(--clr-gold);">—</span></p>
+        <p style="color:#ccc;margin-top:0.5rem;">Session active</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Add admin modal -->
+<div class="admin-modal-overlay" id="add-admin-modal">
+  <div class="admin-modal">
+    <div class="admin-modal-header">
+      <h3 class="admin-modal-title">Ajouter un Administrateur</h3>
+      <button class="admin-modal-close" onclick="adminCloseModal('add-admin-modal')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="admin-modal-body">
+      <div class="admin-form">
+        <div class="admin-form-group">
+          <label class="admin-form-label">Email *</label>
+          <input type="email" id="new-admin-email" class="admin-form-input" placeholder="admin@example.com" required>
+        </div>
+        <p style="color:#666;font-size:0.8rem;margin-top:0.5rem;">L'utilisateur doit d'abord créer un compte sur le site.</p>
+      </div>
+    </div>
+    <div class="admin-modal-footer">
+      <button class="admin-btn admin-btn-outline" onclick="adminCloseModal('add-admin-modal')">Annuler</button>
+      <button class="admin-btn" onclick="addAdmin()"><i data-lucide="shield-plus"></i> Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../../assets/js/supabase-client.js"></script>
+<script src="../../assets/js/auth.js"></script>
+<script src="../../assets/js/admin/admin-layout.js"></script>
+<script>
+  lucide.createIcons();
+  document.getElementById('mobile-bar').innerHTML = adminMobileHeader('Paramètres');
+  window.onAdminReady = function() {
+    loadAdmins();
+    document.getElementById('my-email').textContent = dgdAuth.user?.email || '—';
+  };
+  initAdminPage();
+
+  async function loadAdmins() {
+    const tbody = document.getElementById('admins-tbody');
+    tbody.innerHTML = '<tr><td colspan="4" class="admin-loading">Chargement…</td></tr>';
+    const { data, error } = await window.db.from('dgd_admins').select('*').order('created_at');
+    if (error || !data?.length) {
+      tbody.innerHTML = '<tr><td colspan="4"><div class="admin-empty"><i data-lucide="shield-off"></i><p>Aucun admin</p></div></td></tr>';
+      lucide.createIcons(); return;
+    }
+    tbody.innerHTML = data.map(a => `<tr>
+      <td style="color:#fff;">${a.email}</td>
+      <td style="color:#888;">${(a.services||[]).join(', ') || 'all'}</td>
+      <td style="color:#888;font-size:0.8rem;">${fmtDate(a.created_at)}</td>
+      <td class="col-actions"><div class="admin-table-actions">
+        ${a.email !== dgdAuth.user?.email
+          ? `<button class="admin-table-btn" onclick="removeAdmin('${a.id}','${a.email}')" title="Retirer" style="border-color:#dc3545;color:#dc3545;"><i data-lucide="trash-2"></i></button>`
+          : '<span style="color:#444;font-size:0.75rem;">Moi</span>'
+        }
+      </div></td>
+    </tr>`).join('');
+    lucide.createIcons();
+  }
+
+  async function addAdmin() {
+    const email = document.getElementById('new-admin-email').value.trim().toLowerCase();
+    if (!email) { alert('Email requis.'); return; }
+    const { error } = await window.db.from('dgd_admins').insert({ email, services: ['all'] });
+    if (error) { alert('Erreur: ' + error.message); return; }
+    adminCloseModal('add-admin-modal');
+    document.getElementById('new-admin-email').value = '';
+    loadAdmins();
+  }
+
+  async function removeAdmin(id, email) {
+    if (!adminConfirm(`Retirer ${email} des administrateurs ?`)) return;
+    const { error } = await window.db.from('dgd_admins').delete().eq('id', id);
+    if (error) alert('Erreur: ' + error.message); else loadAdmins();
+  }
+</script>
+</body></html>
